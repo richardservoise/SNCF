@@ -8,6 +8,6 @@ test('Interface automatique : aucun bouton de sens et aucune liste de train',asy
  const html=await readFile(new URL('../index.html',import.meta.url),'utf8');
  assert.doesNotMatch(html, /data-mode=|<select|id="journey-train"/);
  const ui=await readFile(new URL('../js/journey-ui.mjs',import.meta.url),'utf8');
- assert.match(ui,/const mode='auto',trainId='auto'/);
+ assert.match(ui,/const mode='auto';let trainId='auto'/);
  assert.doesNotMatch(ui,/\$\('journey-train'\)/);
 });

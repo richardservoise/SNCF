@@ -55,7 +55,7 @@ export function applyLive(trains, date, live) {
     const out={...train};
     if(!live) return out;
     const station=train.direction==='morning'?'87286146':'87286005';
-    const journey=live.journeys.find(j=>j.number===train.number&&j.date===date&&j.calls.some(c=>c.station===station&&c.aimed?.slice(11,16)===train.departure));
+    const journey=live.journeys.find(j=>j.number===train.number&&j.date===(train.serviceDate||date)&&j.calls.some(c=>c.station===station&&c.aimed?.slice(11,16)===String(Number(train.departure.slice(0,2))%24).padStart(2,'0')+train.departure.slice(2)));
     if(!journey) return out;
     const dep=journey.calls.find(c=>c.station===station), arr=journey.calls.find(c=>c.station!==station);
     out.cancelled=journey.cancelled||dep.cancelled;out.platform=dep.platform;

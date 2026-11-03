@@ -2,16 +2,15 @@
 
 Version **100 % statique pour GitHub Pages**, sans serveur privé, sans clé API et sans dépendance npm à installer.
 
-- Matin : Armentières → Lille-Flandres, départs de 06:45 à 07:45.
-- Soir : Lille-Flandres → Armentières, départs de 17:00 à 18:30.
-- Deux profils : Richard (M2, Mons Sarts) et Louis (M1, Pont de Bois).
-- Mode Automatique : aller avant midi, retour après midi, selon l’heure de Paris. Les boutons Aller et Retour permettent de changer manuellement.
-- Correspondance du matin : arrivée du train + marche à Lille-Flandres, puis premier métro prévu accessible. Choisir un train dans le menu si vous êtes déjà à bord ; sinon le mode automatique cherche le prochain départ depuis Armentières.
-- Retour : prochain métro compatible depuis votre station puis train dans le créneau 17:00–18:30, avec marche et sécurité. Si le train est dans plus d’une heure, le métro est choisi plus tard pour éviter une attente excessive en gare. Le choix manuel d’un train propose le dernier métro compatible.
-- Marche à Lille-Flandres : 5 min par défaut ; sécurité avant le train retour : 5 min ; accès à votre station : 0 min (vous êtes supposé être déjà au quai). Toutes ces marges sont réglables de 0 à 30 min.
-- Profil et marges mémorisés localement dans le navigateur. Aucune géolocalisation.
-- Comptes à rebours, retards et suppressions SNCF lorsqu’ils sont transmis.
-- Horaires des dates de circulation réelles, week-ends et jours fériés compris selon le fichier SNCF.
+- Tous les trains directs Armentières ↔ Lille-Flandres sont chargés, sans limite horaire.
+- Seuls les **trois prochains trains** sont affichés, à partir de l’heure actuelle de Paris, triés selon les retards SNCF disponibles. Les trains supprimés sont écartés.
+- Sens automatique conservé : vers Lille avant midi, vers Armentières après midi. Deux profils : Richard (M2 rouge, Mons Sarts), Louis (M1 jaune, Pont de Bois).
+- Toucher un des trois horaires affiche sa correspondance. Par défaut, le trajet conseillé est choisi parmi ces trois trains, avec les marges voiture, marche et métro. Un train trop proche peut être non atteignable depuis votre station ou position.
+- Les trois choix évoluent toutes les 15 secondes tant que la page est visible ; les sources sont relues toutes les 2 minutes. En fin de journée, les prochains jours complètent les trois choix, avec la mention « Demain » ou la date. À la limite du fichier horaires, moins de trois départs peuvent être disponibles.
+- Interface iPhone compacte, sans boutons de sens et sans liste déroulante. Horaires et pictogrammes prioritaires ; détail des étapes replié.
+- Accès voiture du matin facultatif, géolocalisation sur demande (OSRM) ou durée saisie ; 5 min de prudence et 10 min de stationnement/accès au quai par défaut, réglables. Estimation sans bouchons en direct, valable 15 min. La position n’est pas conservée par l’app.
+- Marche à Lille-Flandres : 5 min ; sécurité avant le train retour : 5 min ; accès à la station métro : 0 min par défaut. Profil et marges mémorisés localement.
+- Les horaires métro sont prévus. Trafic : vert si aucune alerte reçue dans un flux frais, rouge avec motif si incident récent, ambre si non confirmé.
 
 ## Installation dans `richardservoise/SNCF`
 
@@ -101,14 +100,6 @@ Les boutons Trains, Métros M1 / M2 et Ma correspondance permettent d’accéder
 
 Interface iPhone : sens du trajet et train sélectionnés automatiquement selon l’heure de Paris, sans boutons de sens ni liste déroulante de trains. Richard utilise M2, Louis M1.
 
-Version 1.4 : Richard = M2 / Mons Sarts ; Louis = M1 / Pont de Bois. Aucun bouton Auto, Aller, Retour et aucune liste de trains.
+## Version 2.0
 
-Version 1.5 : M2 rouge Richard / Mons Sarts, M1 jaune Louis / Pont de Bois. Trafic compact : vert si aucune alerte n’est reçue dans un flux frais, rouge et motif visible pour une alerte récente, ambre si l’état n’est pas confirmé. Les anciens messages ne sont pas présentés comme des incidents actuels.
-
-Version 1.6 : un seul trajet complet gare d’Armentières ↔ Mons Sarts (Richard/M2) ou Pont de Bois (Louis/M1), sans listes de départs. Choix automatique matin/retour après midi, arrivée la plus tôt possible parmi les trains des créneaux habituels ; au retour, dernier métro compatible avec les marges. Aucune proposition métro seul quand aucun train n’est disponible.
-
-Version 1.7 : charte claire, carte horaire bleu nuit avec départ/arrivée en grands chiffres, parcours distinct en trois étapes avec pictogrammes SVG train, marche et métro. Rouge M2 et jaune M1 préservés. Trafic affiché après le trajet.
-
-Version 1.8 : voiture du matin uniquement, géolocalisation sur demande transmise au serveur public OSRM (sans trafic routier en direct). Position jamais enregistrée par l’app. Estimation valable 15 min, durée manuelle de secours ; parking/accès au quai 10 min et prudence 5 min par défaut. Trains sélectionnés seulement après le temps nécessaire pour rejoindre la gare. Retour inchangé. Le serveur public OSRM ne fournit aucune garantie de disponibilité ; la saisie manuelle reste disponible.
-
-Version 1.9 : écran iPhone compact, horaires et résumé du parcours prioritaires, détails repliés. Paramètres manuels de prudence routière (5 min) et stationnement/accès au quai (10 min), mémorisés localement sans la position.
+Journée entière et trois prochains trains : suppression des anciens créneaux 06:45–07:45 et 17:00–18:30 dans l’extraction GTFS, passage de minuit et du service de la veille pris en compte.

@@ -1,12 +1,8 @@
+import {trainSeconds,nextTrains,trainKey,addDays,travelLeg} from './train-times.mjs';
+export {trainSeconds} from './train-times.mjs';
 import {parisClock} from './watch.mjs';
 export const PROFILES={richard:{name:'Richard',line:'M2',station:'Mons Sarts',out:'CH Dron',back:'Saint-Philibert'},louis:{name:'Louis',line:'M1',station:'Pont de Bois',out:'4 Cantons – Stade Pierre Mauroy',back:'CHU – Eurasanté'}};
 export const hhmm=seconds=>{const n=Math.floor(seconds/60);return String(Math.floor(n/60)%24).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
-const secs=time=>{const [h,m,s=0]=time.split(':').map(Number);return h*3600+m*60+s};
-export function trainSeconds(train,kind,day){
- const expected=kind==='departure'?train.expectedDeparture:train.expectedArrival;
- if(expected&&Number.isFinite(Date.parse(expected))){const d=new Date(expected),p=parisClock(d);if(p.date===day)return p.minute*60+d.getUTCSeconds();}
- return secs(train[kind]);
-}
 export function metroTrips(data,profile,leg,day){
  const dateKey=day.replaceAll('-','');const prev=new Date(day+'T12:00:00Z');prev.setUTCDate(prev.getUTCDate()-1);const previous=prev.toISOString().slice(0,10).replaceAll('-','');
  const currentServices=new Set(Object.keys(data.services).filter(s=>data.services[s].includes(dateKey)));
@@ -22,16 +18,23 @@ export function metroTrips(data,profile,leg,day){
 }
 export function planJourney({trains,metro,profile='richard',mode='auto',day,now=new Date(),walk=5,safety=5,access=0,trainId='auto',originAccess=0}){
  const clock=parisClock(now),current=day===clock.date,nowSeconds=current?clock.minute*60+now.getUTCSeconds():0;
- const leg=mode==='auto'?(current&&clock.minute>=12*60?'back':'out'):mode;
+ const leg=mode==='auto'?travelLeg(day,now):mode;
  const options={profile,leg,day,walk,safety,access,current};
  const allTrains=trains.filter(t=>t.direction===(leg==='out'?'morning':'evening'));
- const selected=trainId!=='auto'?allTrains.find(t=>t.number+'-'+t.departure===trainId):null;
+ const selected=trainId!=='auto'?allTrains.find(t=>trainKey(t)===trainId||t.number+'-'+t.departure===trainId):null;
  if(selected?.cancelled)return {...options,error:'train-cancelled',trains:allTrains};
  if(trainId!=='auto'&&!selected)return {...options,error:'train-missing',trains:allTrains};
- const available=allTrains.filter(t=>!t.cancelled&&trainSeconds(t,'departure',day)>=nowSeconds).sort((a,b)=>trainSeconds(a,'departure',day)-trainSeconds(b,'departure',day));
+ const available=nextTrains(allTrains,day,now);
  if(day<metro.from||day>metro.to)return {...options,error:'metro-date',trains:allTrains};
- const metros=metroTrips(metro,profile,leg,day);
+ const horizon=Math.max(0,...(selected?[selected]:available).map(t=>Math.floor(trainSeconds(t,'arrival',day)/86400)))+1;
+ const metros=[];
+ for(let offset=0;offset<=Math.min(horizon,8);offset++){
+  const serviceDay=addDays(day,offset);if(serviceDay<metro.from||serviceDay>metro.to)continue;
+  for(const m of metroTrips(metro,profile,leg,serviceDay))metros.push({...m,departure:m.departure+offset*86400,arrival:m.arrival+offset*86400});
+ }
+ metros.sort((a,b)=>a.departure-b.departure);
  if(leg==='out'){
+  if(selected&&originAccess>0&&trainSeconds(selected,'departure',day)<nowSeconds+originAccess)return {...options,error:'missed-connection',trains:available};
   const accessible=available.filter(t=>trainSeconds(t,'departure',day)>=nowSeconds+Math.max(0,originAccess));
   const candidates=(selected?[selected]:accessible).map(train=>{const ready=Math.max(nowSeconds,trainSeconds(train,'arrival',day))+walk*60;const next=metros.find(m=>m.departure>=ready);return {train,ready,metro:next}}).filter(x=>x.metro).sort((a,b)=>a.metro.arrival-b.metro.arrival||trainSeconds(a.train,'departure',day)-trainSeconds(b.train,'departure',day));
   const best=candidates[0];

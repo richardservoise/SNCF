@@ -1,5 +1,6 @@
 import {fetchLive,applyLive} from './realtime.mjs';
-import {parisClock,departureMinute} from './watch.mjs';
+import {parisClock} from './watch.mjs';
+import {addDays,trainSeconds} from './train-times.mjs';
 let schedulePromise;
 export async function loadSchedule(){
   if(!schedulePromise) schedulePromise=fetch(new URL('../data/schedule.json',import.meta.url),{cache:'no-cache'}).then(async r=>{
@@ -11,13 +12,19 @@ export async function loadSchedule(){
 }
 export function shouldFetchLive(trains,date,now=new Date()){
   const clock=parisClock(now);
-  return date===clock.date&&trains.some(t=>{const delta=departureMinute(t,date)-clock.minute;return delta>=-60&&delta<=60});
+  return date===clock.date&&trains.some(t=>{const delta=trainSeconds(t,'departure',date)/60-clock.minute;return delta>=-60&&delta<=60});
 }
 const pretty=date=>date.split('-').reverse().join('/');
 export async function getTrainData(date,{live=false,signal}={}){
   if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date)throw Error('Date invalide');
   const schedule=await loadSchedule();signal?.throwIfAborted?.();
-  const trains=schedule.trains.filter(t=>t.dates.includes(date.replaceAll('-',''))).map(({dates,...train})=>train).sort((a,b)=>a.departure.localeCompare(b.departure));
+  const trains=[];
+  // Veille : services GTFS à 24h+ ; jours suivants : trois départs même en fin de journée.
+  for(let offset=-1;offset<=7;offset++){
+    const serviceDate=addDays(date,offset),key=serviceDate.replaceAll('-','');
+    for(const {dates,...train} of schedule.trains.filter(t=>t.dates.includes(key)))trains.push({...train,serviceDate});
+  }
+  trains.sort((a,b)=>trainSeconds(a,'departure',date)-trainSeconds(b,'departure',date));
   const liveWindow=shouldFetchLive(trains,date);
   let updates=null;
   if(live&&liveWindow)try{updates=await fetchLive(signal)}catch(error){if(signal?.aborted)throw error;console.warn('Temps réel SNCF indisponible :',error.message)}
