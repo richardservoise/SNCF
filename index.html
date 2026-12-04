@@ -2,211 +2,242 @@
 <html lang="fr">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f2f1fa" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#07080f" media="(prefers-color-scheme: dark)">
 <title>Mes trains · Armentières ↔ Lille</title>
 <style>
 :root{
- --bg:#f6f6f3;--surface:#fff;--sunken:#eeeeea;--ink:#16191d;--muted:#5d6670;--faint:#8a929a;--line:#e1e3e0;--line-strong:#c9cdd0;
- --accent:#1d4e6b;--accent-soft:#e8eff3;
- --good:#1d7340;--late:#a85b06;--bad:#b42318;--late-soft:#fdf4e7;--bad-soft:#fcefed;
- --m1:#f2c200;--m2:#d9262f;
- --radius:10px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+ --display:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+ --bg:#f2f1fa;--aura1:#7c6bff3d;--aura2:#2fd3b43a;--aura3:#ff6fa01f;
+ --glass:#ffffffa6;--glass-strong:#ffffffd9;--stroke:#ffffffcc;--hair:#1b1c3014;--shadow:0 10px 30px #2b245a14,0 1px 2px #2b245a10;
+ --ink:#12131f;--muted:#5d6079;--faint:#8e91a8;
+ --accent:#5b45ff;--accent-ink:#fff;--accent-soft:#5b45ff17;--hero1:#6a4dff;--hero2:#2c1f99;
+ --good:#11894a;--late:#b45f00;--bad:#d62a44;--good-bg:#11894a1a;--late-bg:#ff9d0026;--bad-bg:#d62a441c;
+ --m1:#f6c400;--m2:#e2232f;--r:22px;--r-sm:14px;
  color-scheme:light dark;
 }
 @media (prefers-color-scheme:dark){:root{
- --bg:#121518;--surface:#1b1f23;--sunken:#23282d;--ink:#eceef0;--muted:#a3abb3;--faint:#7c858d;--line:#2c3237;--line-strong:#3d454c;
- --accent:#8cc0de;--accent-soft:#1f2c35;--good:#6cc48f;--late:#f0a64a;--bad:#f2766b;--late-soft:#2d2417;--bad-soft:#2f1d1c;
+ --bg:#07080f;--aura1:#6c5cff59;--aura2:#00c8aa33;--aura3:#ff5a8c24;
+ --glass:#ffffff0f;--glass-strong:#ffffff17;--stroke:#ffffff1a;--hair:#ffffff14;--shadow:0 10px 30px #0000004d;
+ --ink:#f4f5fb;--muted:#a7aac4;--faint:#767a96;
+ --accent:#9c8cff;--accent-ink:#0b0920;--accent-soft:#9c8cff24;--hero1:#5b45ff;--hero2:#1e1466;
+ --good:#4ade80;--late:#ffb547;--bad:#ff6b80;--good-bg:#4ade8024;--late-bg:#ffb54724;--bad-bg:#ff6b8026;
 }}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);font-variant-numeric:tabular-nums}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);font-variant-numeric:tabular-nums}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(40% 35% at 15% 10%,var(--aura1),transparent 70%),radial-gradient(35% 30% at 90% 5%,var(--aura2),transparent 70%),radial-gradient(45% 35% at 70% 95%,var(--aura3),transparent 70%)}
 button,input{font:inherit;color:inherit}
-button,a,summary{touch-action:manipulation}
+button,a,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer}
-a{color:var(--accent);text-underline-offset:2px}
+a{color:var(--accent);text-underline-offset:3px}
 [hidden]{display:none!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.wrap{max-width:460px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) max(28px,env(safe-area-inset-bottom))}
+.glass{background:var(--glass);border:1px solid var(--stroke);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+.wrap{max-width:480px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) calc(110px + env(safe-area-inset-bottom))}
 
-/* En-tête */
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
-.brand{display:flex;flex-direction:column}
-.brand strong{font-size:18px;letter-spacing:-.2px}
-.brand span{font-size:13px;color:var(--muted)}
-.icon-button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius)}
+/* Barre supérieure flottante */
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);border-bottom:1px solid var(--hair)}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;box-shadow:0 6px 16px #5b45ff40}
+.logo svg{width:20px;height:20px}
+.brand strong{display:block;font:700 19px/1.1 var(--display);letter-spacing:-.3px}
+.brand div span{display:block;font-size:12px;color:var(--muted)}
+.icon-button{display:grid;place-items:center;width:42px;height:42px;border-radius:50%}
 .icon-button svg{width:18px;height:18px}
-.icon-button:disabled{opacity:.5}
+.icon-button:disabled svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 
-/* Contrôles */
-.segmented{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:var(--sunken);border-radius:var(--radius);gap:3px}
-.segmented button{border:0;background:none;border-radius:8px;padding:8px 10px;text-align:left;min-height:44px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
-.segmented .who span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
-.segmented button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 2px #0000001f}
-.datebar{display:flex;align-items:center;gap:6px;margin:10px 0 0}
-.datebar button{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:40px;height:40px;padding:0 10px;font-size:14px}
-.datebar input{flex:1;min-width:0;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 10px;font-size:15px}
+/* Contrôles en capsules */
+.segmented{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:999px}
+.segmented button{display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px 6px 6px;border:0;border-radius:999px;background:none;text-align:left;transition:background .2s}
+.segmented .who{font-weight:650;font-size:14px;line-height:1.15}
+.segmented .who span{display:block;font-size:11px;font-weight:400;color:var(--muted)}
+.segmented button[aria-pressed=true]{background:var(--glass-strong);box-shadow:0 2px 10px #0000001a}
+.datebar{display:flex;align-items:center;gap:6px;margin-top:10px}
+.datebar button,.datebar input{height:42px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.datebar button{min-width:42px;padding:0 12px;font-size:14px}
+.datebar input{flex:1;min-width:0;padding:0 14px;font-size:15px}
+#today{font-weight:600;color:var(--accent)}
 #daylabel{display:none}
-.live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:10px 0 0}
-.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--faint)}
+.live{display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:5px 11px;border-radius:999px;font-size:12px;color:var(--muted);background:var(--glass);border:1px solid var(--stroke)}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--faint);box-shadow:0 0 0 3px #ffffff10}
 
-/* Blocs */
-.section{margin-top:22px}
-.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
-.journey-mode-label{font-size:12px;color:var(--muted);margin:0 0 8px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+/* Titres de section */
+.section{margin-top:26px}
+.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 4px 10px;font:700 20px/1.2 var(--display);letter-spacing:-.3px}
+.section-title small{font:500 12px var(--font);color:var(--muted);letter-spacing:0}
+.journey-mode-label{font-size:12px;color:var(--muted);margin:-6px 4px 10px}
 details>summary{list-style:none;cursor:pointer}
 details>summary::-webkit-details-marker{display:none}
-.disclosure>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:10px 14px;font-size:14px}
-.disclosure>summary:after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px);flex-shrink:0;transition:transform .15s}
+.disclosure{border-radius:var(--r)}
+.disclosure>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:12px 18px;font-size:14px;font-weight:600}
+.disclosure>summary:after{content:"";width:8px;height:8px;flex-shrink:0;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .disclosure[open]>summary:after{transform:rotate(-135deg)}
-.disclosure .meta{font-size:12px;color:var(--muted);margin-left:auto;text-align:right}
+.disclosure .meta{margin-left:auto;font-size:12px;font-weight:500;color:var(--muted)}
 
-/* Prochains trains */
-#next-trains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.next-train{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 11px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);text-align:left;min-height:84px}
-.next-train .next-train-day{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
-.next-train strong{font-size:24px;font-weight:650;letter-spacing:-.5px;line-height:1.15}
-.next-train span{font-size:12px;color:var(--muted)}
-.next-train small{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px}
-.next-train.late small{color:var(--late)}
-.next-train[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.next-train-empty{grid-column:1/-1;margin:0;padding:14px;font-size:13px;color:var(--muted)}
+/* Pastilles de statut */
+.pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:650;background:var(--accent-soft);color:var(--ink);white-space:nowrap}
+.pill.good{background:var(--good-bg);color:var(--good)}.pill.late{background:var(--late-bg);color:var(--late)}.pill.cancelled{background:var(--bad-bg);color:var(--bad)}
+.line-badge{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 4px;border-radius:999px;font:800 13px var(--display);flex-shrink:0}
+.line-badge.M2{background:var(--m2);color:#fff}.line-badge.M1{background:var(--m1);color:#1f1a00}
+
+/* Tableau des départs */
+#next-trains{display:flex;flex-direction:column;border-radius:var(--r);overflow:hidden}
+.next-train{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"time route status";align-items:center;gap:4px 14px;width:100%;padding:14px 18px;border:0;border-top:1px solid var(--hair);background:none;text-align:left;transition:background .2s}
+.next-train:first-child{border-top:0}
+.next-train .next-train-day{display:none}
+.next-train strong{grid-area:time;font:700 28px/1 var(--display);letter-spacing:-.8px}
+.next-train strong em{font-style:normal;display:block;font:500 12px var(--font);color:var(--faint);letter-spacing:0;margin-top:3px}
+.next-train .nt-route{grid-area:route;font-size:13px;color:var(--muted);line-height:1.35}
+.next-train .nt-route b{display:block;color:var(--ink);font-weight:600}
+.next-train small{grid-area:status}
+.next-train[aria-pressed=true]{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+.next-train-empty{margin:0;padding:18px;font-size:13px;color:var(--muted)}
 
 /* Tous les trains */
-.all-trains{margin-top:8px}
-.dir-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;margin:0 12px;background:var(--sunken);border-radius:8px}
-.dir-switch button{border:0;background:none;border-radius:6px;min-height:34px;font-size:13px;color:var(--muted)}
-.dir-switch button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px #0000001f}
-.all-trains-hint{font-size:12px;color:var(--muted);margin:8px 14px}
-#all-trains{max-height:320px;overflow:auto;border-top:1px solid var(--line)}
-.day-train{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:46px}
-.day-train:last-child{border-bottom:0}
-.day-train strong{font-size:16px;font-weight:600}
+.all-trains{margin-top:10px}
+.dir-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 14px;padding:4px;border-radius:999px;background:var(--hair)}
+.dir-switch button{min-height:36px;border:0;border-radius:999px;background:none;font-size:13px;color:var(--muted)}
+.dir-switch button[aria-pressed=true]{background:var(--glass-strong);color:var(--ink);font-weight:650;box-shadow:0 2px 8px #0000001a}
+.all-trains-hint{margin:10px 18px;font-size:12px;color:var(--muted)}
+#all-trains{max-height:330px;overflow:auto;border-top:1px solid var(--hair)}
+.day-train{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px;width:100%;min-height:50px;padding:10px 18px;border:0;border-bottom:1px solid var(--hair);background:none;text-align:left}
+.day-train strong{font:700 17px var(--display)}
 .day-train span{font-size:12px;color:var(--muted)}
-.day-train small{font-size:12px;font-weight:600;color:var(--muted)}
-.day-train.past{color:var(--faint)}.day-train.past strong{font-weight:400}
+.day-train small{font-size:12px;font-weight:650;color:var(--muted)}
+.day-train.past{opacity:.45}
 .day-train.late small{color:var(--late)}.day-train.good small{color:var(--good)}
 .day-train.cancelled strong{text-decoration:line-through;color:var(--bad)}.day-train.cancelled small{color:var(--bad)}
-.day-train[aria-pressed=true]{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
-.train-auto{display:block;margin:10px 14px 12px;border:1px solid var(--line-strong);background:none;border-radius:8px;min-height:36px;padding:0 12px;font-size:13px}
+.day-train[aria-pressed=true]{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+.train-auto{margin:12px 18px 16px;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:650}
 
 /* Infos SNCF */
-.sncf-info{margin-top:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:var(--radius);font-size:13px}
-.sncf-info.warn{border-left-color:var(--late)}
-.sncf-info.bad{border-left-color:var(--bad)}
-.sncf-info h3{font-size:13px;margin:0 0 6px}
+.sncf-info{position:relative;margin-top:12px;padding:16px 18px 16px 22px;border-radius:var(--r);font-size:13px;overflow:hidden}
+.sncf-info:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--good)}
+.sncf-info.warn:before{background:var(--late)}.sncf-info.bad:before{background:var(--bad)}
+.sncf-info h3{margin:0 0 8px;font:700 15px var(--display)}
 .sncf-info ul{list-style:none;margin:0;padding:0}
-.sncf-info li{padding:5px 0;border-top:1px solid var(--line)}
+.sncf-info li{padding:7px 0;border-top:1px solid var(--hair)}
 .sncf-info li:first-child{border-top:0}
 .sncf-info p{margin:4px 0;white-space:pre-line;color:var(--muted)}
-.sncf-info details{margin:6px 0}
-.sncf-info summary{font-weight:600}
+.sncf-info details{margin:8px 0;padding:10px 12px;border-radius:var(--r-sm);background:var(--hair)}
+.sncf-info summary{font-weight:650}
 .sncf-info a,.sncf-info .muted{font-size:12px}
 .sncf-info .muted{color:var(--muted)}
 
-/* Parcours */
-#journey-result{margin-top:22px}
-.journey-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.journey-heading h2{font-size:19px;letter-spacing:-.2px;margin:0}
-.journey-kicker{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
-.line-badge{display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 6px;border-radius:6px;font-size:13px;font-weight:700;flex-shrink:0}
-.line-badge.M2{background:var(--m2);color:#fff}.line-badge.M1{background:var(--m1);color:#1f1a00}
-.journey-direction{font-size:13px;color:var(--muted);margin:6px 0}
+/* Carte « Live Activity » */
+#journey-result{margin-top:26px}
+.journey-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 4px}
+.journey-heading h2{margin:0;font:700 20px/1.2 var(--display);letter-spacing:-.3px}
+.journey-kicker{display:block;margin-bottom:2px;font-size:12px;color:var(--muted)}
+.journey-direction{margin:6px 4px;font-size:13px;color:var(--muted)}
 .journey-heading+.journey-direction{display:none}
-.trip-overview{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:0 12px;margin:10px 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
-.trip-overview:before{content:"→";grid-column:2;grid-row:1;align-self:end;padding-bottom:10px;color:var(--faint);font-size:20px}
-.trip-overview div:first-child{grid-column:1;grid-row:1}
-.trip-overview div:nth-child(2){grid-column:3;grid-row:1;text-align:right}
-.trip-overview span{display:block;font-size:12px;color:var(--muted)}
-.trip-overview strong{display:block;font-size:40px;font-weight:650;letter-spacing:-1px;line-height:1.1;margin-top:2px}
-.trip-overview p{grid-column:1/-1;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.route-glance{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}
-.glance-mode{display:flex;align-items:center;gap:6px}
-.glance-mode strong{font-size:14px}
-.glance-mode>span:last-child{color:var(--muted)}
-.glance-mode .segment-icon{width:24px;height:24px;border-radius:6px}
-.glance-mode .segment-icon svg{width:15px;height:15px}
+.trip-overview{position:relative;overflow:hidden;margin:12px 0;padding:22px;border-radius:28px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#ffffff26,transparent 55%),linear-gradient(140deg,var(--hero1),var(--hero2));box-shadow:0 18px 40px #3a2bd046}
+.trip-overview:after{content:"";position:absolute;right:-60px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:#ffffff10}
+.countdown{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.countdown strong{font:800 56px/1 var(--display);letter-spacing:-2px}
+.countdown span{font-size:14px;color:#ffffffc7}
+.progress{height:6px;margin:16px 0 4px;border-radius:999px;background:#ffffff2e;overflow:hidden}
+.progress i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#b9fff0,#fff)}
+.times{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:12px;margin-top:16px}
+.times>div:last-child{text-align:right}
+.times span{display:block;font-size:12px;color:#ffffffb3}
+.times strong{display:block;margin-top:2px;font:700 30px/1.1 var(--display);letter-spacing:-.6px}
+.times i{font-style:normal;font-size:20px;color:#ffffff80;padding-bottom:4px}
+.trip-overview p{margin:16px 0 0;padding-top:14px;border-top:1px solid #ffffff26;font-size:13px;color:#ffffffd1}
+.trip-overview .pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.trip-overview .pill{background:#ffffff26;color:#fff}
+.trip-overview .pill.late{background:#ffb547;color:#2a1800}.trip-overview .pill.cancelled{background:#ff6b80;color:#2a0008}.trip-overview .pill.good{background:#4ade80;color:#00240f}
+.route-glance{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:12px 16px;border-radius:var(--r)}
+.glance-mode{display:flex;align-items:center;gap:8px}
+.glance-mode strong{font:700 16px var(--display)}
+.glance-mode>span:last-child{font-size:12px;color:var(--muted)}
+.glance-mode .segment-icon{width:30px;height:30px}
 .glance-walk{display:flex;align-items:center;color:var(--faint)}
-.glance-walk svg{width:15px;height:15px}
-.glance-walk span{margin-left:2px}
-.journey-summary{margin:10px 0;padding:11px 14px;border-radius:var(--radius);background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600}
-.journey-summary span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
-.route-card{margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
-.route-card>summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:10px 14px;font-size:14px;color:var(--ink)}
+.glance-walk svg{width:16px;height:16px}
+.route-card{margin:12px 0;border-radius:var(--r)}
+.route-card>summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;padding:12px 18px;font-size:14px;font-weight:600}
 .route-card>summary>span:last-child{display:none}
-.route-card>summary:after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px)}
+.route-card>summary:after{content:"";width:8px;height:8px;border-right:2px solid var(--faint);border-bottom:2px solid var(--faint);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .route-card[open]>summary:after{transform:rotate(-135deg)}
-.journey-timeline{list-style:none;margin:0;padding:6px 14px 14px;border-top:1px solid var(--line)}
-.journey-step{position:relative;display:grid;grid-template-columns:46px 28px 1fr;gap:10px;padding:10px 0}
-.journey-step:not(:last-child):after{content:"";position:absolute;left:69px;top:42px;bottom:-6px;border-left:1px solid var(--line-strong)}
+.journey-timeline{list-style:none;margin:0;padding:4px 18px 16px}
+.journey-step{position:relative;display:grid;grid-template-columns:48px 34px 1fr;gap:12px;padding:10px 0}
+.journey-step:not(:last-child):after{content:"";position:absolute;left:76px;top:46px;bottom:-8px;border-left:2px dashed var(--hair)}
 .segment-time{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
-.segment-time strong{font-size:15px;color:var(--ink)}
-.segment-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--sunken);color:var(--muted)}
-.segment-icon svg{width:17px;height:17px}
-.train .segment-icon{background:var(--accent-soft);color:var(--accent)}
+.segment-time strong{font:700 16px var(--display);color:var(--ink)}
+.segment-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--hair);color:var(--muted)}
+.segment-icon svg{width:18px;height:18px}
+.train .segment-icon{background:var(--accent);color:var(--accent-ink)}
+.car .segment-icon{background:var(--accent-soft);color:var(--accent)}
 .metro.M2 .segment-icon{background:var(--m2);color:#fff}.metro.M1 .segment-icon{background:var(--m1);color:#1f1a00}
 .step-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
-.transport-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.transport-label{font-size:11px;font-weight:650;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .step-copy>strong{font-size:14px}
 .segment-route{font-size:13px;color:var(--muted)}
 .segment-detail{font-size:12px;color:var(--faint)}
-.connection-alert,.train-alert{margin:10px 0;padding:10px 12px;border-radius:var(--radius);font-size:13px;background:var(--late-soft);color:var(--ink);border:1px solid transparent;border-left:3px solid var(--late)}
-.train-alert.bad{background:var(--bad-soft);border-left-color:var(--bad)}
-.train-alert button{display:block;margin-top:8px;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;min-height:36px;padding:0 12px;font-size:13px}
-.journey-link{font-size:13px}
-.journey-description{font-size:12px;color:var(--muted);margin:10px 0}
+.connection-alert,.train-alert{margin:10px 0;padding:12px 16px;border-radius:var(--r-sm);font-size:13px;background:var(--late-bg);color:var(--ink)}
+.train-alert.bad{background:var(--bad-bg)}
+.train-alert button{display:block;margin-top:10px;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-size:13px;font-weight:650}
+.journey-link{display:inline-block;margin:4px;font-size:13px}
+.journey-description{margin:10px 4px;font-size:12px;color:var(--muted)}
 #journey-result>.journey-description{display:none}
 
 /* Voiture */
-.road-panel{margin-top:12px}
-.road-panel>summary .road-label{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.road-panel>summary svg{width:18px;height:18px;color:var(--muted)}
-.road-body{padding:0 14px 14px}
+.road-panel{margin-top:14px}
+.road-panel .road-label{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.road-panel .road-label svg{width:20px;height:20px;color:var(--accent)}
+.road-body{padding:0 18px 18px}
 .road-actions{display:flex;gap:8px}
-.road-actions button{flex:1;min-height:42px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);font-size:14px}
-.road-actions .road-primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
-.road-filter{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:13px}
-.road-filter input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent);flex-shrink:0}
-#road-status{font-size:13px;color:var(--muted);margin:10px 0 0}
-.road-options{margin-top:10px;border-top:1px solid var(--line)}
-.road-options>summary{padding:10px 0 4px;font-size:13px;color:var(--muted)}
+.road-actions button{flex:1;min-height:44px;border-radius:999px;border:1px solid var(--stroke);background:var(--glass-strong);font-size:14px}
+.road-actions .road-primary{border:0;background:var(--accent);color:var(--accent-ink);font-weight:650}
+.road-filter{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px}
+.road-filter input{width:20px;height:20px;margin:0;flex-shrink:0;accent-color:var(--accent)}
+#road-status{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.road-options{margin-top:12px;border-top:1px solid var(--hair)}
+.road-options>summary{padding:12px 0 4px;font-size:13px;color:var(--muted)}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.fields label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-.fields input{height:40px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 10px;font-size:16px;width:100%}
-.fields button{align-self:end;height:40px;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;font-size:13px}
-.road-privacy{font-size:12px;color:var(--faint);margin:10px 0 0}
+.fields label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted)}
+.fields input{width:100%;height:44px;padding:0 14px;border-radius:var(--r-sm);border:1px solid var(--stroke);background:var(--glass-strong);font-size:16px}
+.fields button{align-self:end;height:44px;border:0;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:650}
+.road-privacy{margin:10px 0 0;font-size:12px;color:var(--faint)}
 
 /* Réglages, trafic, sources */
 .journey-settings{margin-top:12px}
-.journey-settings .fields{padding:0 14px}
-.journey-settings .journey-description{padding:0 14px 4px}
-.metro-source{font-size:12px;color:var(--faint);margin-top:10px}
-.traffic-grid{margin-top:12px}
-.traffic-card{padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font-size:13px}
-.traffic-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
-.traffic-head strong{display:block;font-size:13px}
+.journey-settings .fields{padding:0 18px}
+.journey-settings .journey-description{padding:0 14px 6px}
+.metro-source{margin:10px 4px 0;font-size:12px;color:var(--faint)}
+.traffic-card{padding:16px 18px;border-radius:var(--r);font-size:13px}
+.traffic-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.traffic-head strong{display:block;font-size:14px}
 .traffic-route{font-size:12px;color:var(--muted)}
-.traffic-status{display:flex;align-items:center;gap:8px;font-weight:600}
+.traffic-status{display:inline-flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;font-weight:650}
 .traffic-light{width:7px;height:7px;border-radius:50%;background:currentColor}
-.traffic-good .traffic-status{color:var(--good)}.traffic-unknown .traffic-status{color:var(--late)}.traffic-bad .traffic-status{color:var(--bad)}
-.traffic-bad{border-left:3px solid var(--bad)}
-.traffic-reasons p{margin:6px 0;color:var(--ink)}
-.traffic-note{display:block;font-size:12px;color:var(--faint);margin-top:4px}
+.traffic-good .traffic-status{color:var(--good);background:var(--good-bg)}.traffic-unknown .traffic-status{color:var(--late);background:var(--late-bg)}.traffic-bad .traffic-status{color:var(--bad);background:var(--bad-bg)}
+.traffic-reasons p{margin:8px 0}
+.traffic-note{display:block;margin-top:8px;font-size:12px;color:var(--faint)}
 .traffic-card a{font-size:12px}
-.sources{margin-top:22px;font-size:13px;color:var(--muted)}
-.sources>summary{padding:8px 0}
-.sources p{margin:6px 0 10px}
-footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+.sources{margin-top:16px;font-size:13px;color:var(--muted)}
+.sources>summary{font-weight:500}
+.sources p{margin:0 18px 14px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin:18px 4px 0;font-size:12px;color:var(--faint)}
+
+/* Barre d’onglets flottante */
+.tabbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px}
+.tabbar a{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:650}
+.tabbar a[aria-current=true]{background:var(--accent);color:var(--accent-ink)}
+.tabbar svg{width:16px;height:16px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 <div class="wrap">
 <header>
- <div class="brand"><strong>Mes trains</strong><span>Armentières ↔ Lille-Flandres</span></div>
- <button class="icon-button" id="refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+ <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="15" rx="4"/><path d="M5 11h14M9 21l1.5-3M15 21l-1.5-3"/><circle cx="9" cy="14.5" r=".6" fill="currentColor"/><circle cx="15" cy="14.5" r=".6" fill="currentColor"/></svg></span><div><strong>Mes trains</strong><span>Armentières ↔ Lille-Flandres</span></div></div>
+ <button class="icon-button glass" id="refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
 </header>
 <main>
 <section aria-label="Voyageur">
- <div class="segmented" role="group" aria-label="Voyageur">
+ <div class="segmented glass" role="group" aria-label="Voyageur">
   <button type="button" data-profile="richard" aria-pressed="true"><span class="line-badge M2">M2</span><span class="who">Richard · M2<span>Mons Sarts</span></span></button>
   <button type="button" data-profile="louis" aria-pressed="false"><span class="line-badge M1">M1</span><span class="who">Louis · M1<span>Pont de Bois</span></span></button>
  </div>
@@ -220,7 +251,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
  <div class="live" role="status"><span class="dot" id="dot"></span><span id="connection">Chargement des horaires de train…</span></div>
 </section>
 
-<details id="road-panel" class="panel disclosure road-panel" hidden>
+<details id="road-panel" class="glass disclosure road-panel" hidden>
  <summary><span class="road-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v6H4zM6.5 17v2M17.5 17v2"/><circle cx="7.5" cy="14" r=".8" fill="currentColor"/><circle cx="16.5" cy="14" r=".8" fill="currentColor"/></svg>Accès en voiture</span><span class="meta" id="road-summary-margins">marges 15 min</span></summary>
  <div class="road-body">
   <div class="road-actions">
@@ -243,10 +274,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
 </details>
 
 <section id="journey-panel" class="section" aria-label="Votre correspondance">
- <div class="section-title"><span id="next-trains-label">Prochains trains</span></div>
+ <h2 class="section-title" id="departs">Départs <small id="next-trains-label">Prochains trains</small></h2>
  <div id="journey-mode-label" class="journey-mode-label">Calcul selon l’heure de Paris</div>
- <div id="next-trains" role="group" aria-labelledby="next-trains-label"></div>
- <details id="all-trains-panel" class="panel disclosure all-trains">
+ <div id="next-trains" class="glass" role="group" aria-labelledby="next-trains-label"></div>
+ <details id="all-trains-panel" class="glass disclosure all-trains">
   <summary><span id="all-trains-label">Choisir un autre train de la journée</span></summary>
   <div class="dir-switch" role="group" aria-label="Sens du trajet">
    <button type="button" data-dir="auto" aria-pressed="true">Auto</button>
@@ -257,9 +288,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   <div id="all-trains" role="group" aria-label="Tous les trains de la journée"></div>
   <button type="button" id="train-auto" class="train-auto" hidden>Revenir au train conseillé</button>
  </details>
- <section id="sncf-info" class="sncf-info" aria-label="Informations SNCF" aria-live="polite" hidden></section>
- <div id="journey-result" aria-live="polite" aria-atomic="true"><p>Chargement de votre trajet…</p></div>
- <details class="panel disclosure journey-settings">
+ <section id="sncf-info" class="sncf-info glass" aria-label="Informations SNCF" aria-live="polite" hidden></section>
+ <div id="trajet"></div><div id="journey-result" aria-live="polite" aria-atomic="true"><p>Chargement de votre trajet…</p></div>
+ <details class="glass disclosure journey-settings">
   <summary>Marges de correspondance</summary>
   <div class="fields">
    <label>Marche à Lille-Flandres (min)<input id="walk-margin" type="number" min="0" max="30" value="5" inputmode="numeric"></label>
@@ -272,12 +303,12 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
 </section>
 
 <section class="section traffic-grid" aria-label="Trafic métro">
- <div class="section-title">Trafic métro</div>
- <article id="traffic-M2" class="traffic-card">Chargement de l’information trafic…</article>
- <article id="traffic-M1" class="traffic-card">Chargement de l’information trafic…</article>
+ <h2 class="section-title" id="trafic">Trafic métro</h2>
+ <article id="traffic-M2" class="traffic-card glass">Chargement de l’information trafic…</article>
+ <article id="traffic-M1" class="traffic-card glass">Chargement de l’information trafic…</article>
 </section>
 
-<details class="disclosure sources">
+<details class="glass disclosure sources">
  <summary>Données et fiabilité</summary>
  <p>Retards et suppressions affichés lorsqu’ils sont transmis par la SNCF ; « Prévu » signifie que le temps réel n’est pas confirmé. Le flux couvre surtout les 60 prochaines minutes et peut être incomplet pour les TER. Actualisation toutes les 2 minutes quand la page est visible. Un dernier coup d’œil avant de partir reste conseillé.</p>
  <p id="source">Chargement des informations de source…</p>
@@ -288,5 +319,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
 </footer>
 </main>
 </div>
-<script type="module" src="./js/app.6824165fa113.mjs"></script>
+<nav class="tabbar glass" aria-label="Sections"><a href="#departs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Départs</a><a href="#trajet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg>Trajet</a><a href="#trafic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M4.6 6.6l2 2M17.4 15.4l2 2M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>Trafic</a></nav>
+<script type="module" src="./js/app.9ff6605cebe7.mjs"></script>
 </html>

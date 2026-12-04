@@ -21,7 +21,7 @@ function updateControls(){
 function drawTraffic(){
  for(const line of ['M2','M1']){
   const view=trafficIndicator(traffic?.[line]),person=line==='M2'?'Richard':'Louis',station=line==='M2'?'Mons Sarts':'Pont de Bois';
-  const target=$('traffic-'+line);target.hidden=PROFILES[profile].line!==line;target.className='traffic-card traffic-'+view.tone;
+  const target=$('traffic-'+line);target.hidden=PROFILES[profile].line!==line;target.className='traffic-card glass traffic-'+view.tone;
   const checked=traffic?'Vérifié le '+localDate(traffic.checkedAt):'Source indisponible pour le moment';
   target.innerHTML='<div class="traffic-head"><span class="line-badge '+line+'">'+line+'</span><div><strong>'+person+'</strong><span class="traffic-route">Lille-Flandres ↔ '+station+'</span></div></div><div class="traffic-status"><span class="traffic-light" aria-hidden="true"></span>'+view.label+'</div>';
   if(view.tone==='bad')target.innerHTML+='<div class="traffic-reasons">'+view.messages.map(m=>'<p>'+escape(m.text)+'</p>').join('')+'</div>';
@@ -53,7 +53,7 @@ const currentLeg=(day,now)=>mode==='auto'?travelLeg(day,now):mode;
 function renderAllTrains(trains,day,now,direction){
  const all=dayTrains(trains,day,{direction}),clock=parisClock(now),nowSeconds=day===clock.date?clock.minute*60+now.getUTCSeconds():-1;
  document.querySelectorAll('[data-dir]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.dir===mode)));
- $('all-trains-label').textContent=(free?'Train choisi librement':'Choisir un autre train de la journée')+' · '+all.length+' trains '+(direction==='morning'?'vers Lille':'vers Armentières');
+ $('all-trains-label').textContent=(free?'Train choisi librement':'Choisir un autre train')+' · '+all.length+' départs';
  $('train-auto').hidden=!free&&mode==='auto';
  $('all-trains').innerHTML=all.length?all.map(t=>{
   const departure=trainSeconds(t,'departure',day),arrival=trainSeconds(t,'arrival',day),st=trainStatus(t),past=departure<nowSeconds;
@@ -66,11 +66,13 @@ function renderNextTrains(trains,day,now){
  const next=nextTrains(trains,day,now,{direction});
  const all=renderAllTrains(trains,day,now,direction);
  if(free?!all.some(t=>trainKey(t)===trainId):!next.some(t=>trainKey(t)===trainId)){trainId='auto';free=false;$('train-auto').hidden=mode==='auto'}
- $('next-trains-label').textContent='3 prochains trains · '+(direction==='morning'?'Armentières → Lille':'Lille → Armentières');
+ $('next-trains-label').textContent=direction==='morning'?'Armentières → Lille':'Lille → Armentières';
  $('next-trains').innerHTML=next.length?next.map(t=>{
   const departure=trainSeconds(t,'departure',day),arrival=trainSeconds(t,'arrival',day),date=trainDayLabel(departure,day);
   const st=trainStatus(t);
-  return '<button type="button" class="next-train '+(st.tone==='late'?'late':'')+'" data-train="'+escape(trainKey(t))+'" aria-pressed="'+(trainId===trainKey(t))+'" title="'+escape(st.detail)+'"><span class="next-train-day">'+(date||(t.added?'Ajouté':'Départ'))+'</span><strong>'+hhmm(departure)+'</strong><span>→ '+hhmm(arrival)+'</span><small>'+escape(st.label)+'</small></button>';
+  // Comme les écrans en gare : horaire prévu en grand, nouvel horaire et retard à part.
+  const planned=trainSeconds({...t,expectedDeparture:undefined},'departure',day),moved=t.realtime&&hhmm(planned)!==hhmm(departure);
+  return '<button type="button" class="next-train '+(st.tone==='late'?'late':'')+'" data-train="'+escape(trainKey(t))+'" aria-pressed="'+(trainId===trainKey(t))+'" title="'+escape(st.detail)+'"><span class="next-train-day">'+(date||(t.added?'Ajouté':'Départ'))+'</span><strong>'+hhmm(planned)+(moved?'<em>prévu</em>':'')+'</strong><span class="nt-route"><b>'+(date?escape(date)+' · ':'')+(moved?'Départ réel '+hhmm(departure):'Arrivée '+hhmm(arrival))+'</b>TER '+escape(t.number)+(t.platform?' · voie '+escape(t.platform):'')+'</span><small class="pill '+st.tone+'">'+escape(st.label)+'</small></button>';
  }).join(''):'<p class="next-train-empty">Aucun prochain départ disponible dans les horaires chargés.</p>';
  document.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{trainId=b.dataset.train;free=b.dataset.free==='1';if(free)$('all-trains-panel').open=false;render()});
  renderSncfInfo(trains,day,now,direction);
@@ -86,7 +88,7 @@ function renderSncfInfo(trains,day,now,direction){
  const live=list.some(t=>t.live);
  if(!issues.length&&!messages.length&&!live){target.hidden=true;target.innerHTML='';return}
  const bad=issues.some(t=>t.cancelled)||messages.some(m=>/^(verySevere|severe)$/.test(m.severity||''));
- target.hidden=false;target.className='sncf-info'+(bad?' bad':issues.length||messages.length?' warn':'');
+ target.hidden=false;target.className='sncf-info glass'+(bad?' bad':issues.length||messages.length?' warn':'');
  let html='<h3>Infos SNCF · '+(direction==='morning'?'vers Lille':'vers Armentières')+'</h3>';
  if(issues.length)html+='<ul>'+issues.map(t=>{const st=trainStatus(t);return '<li><strong>'+hhmm(trainSeconds({...t,expectedDeparture:undefined},'departure',day))+'</strong> TER '+escape(t.number)+' : '+escape(st.detail)+(t.realtime&&!t.cancelled&&t.delay?' (départ '+hhmm(trainSeconds(t,'departure',day))+')':'')+'</li>'}).join('')+'</ul>';
  else if(live)html+='<p>Aucun retard ni suppression transmis pour les prochains trains.</p>';
@@ -114,8 +116,13 @@ function render(){
   const t=result.train,m=result.metro;const steps=[];
   const departure=result.leg==='out'?trainSeconds(t,'departure',day)-(roadOk?road.totalSeconds:0):m.departure-access*60;
   const arrival=result.leg==='out'?m.arrival:trainSeconds(t,'arrival',day);
-  html+='<section class="trip-overview" aria-label="Horaires du trajet"><div><span>Départ '+(trainDayLabel(departure,day)?trainDayLabel(departure,day)+' · ':'· ')+(result.leg==='out'?(roadOk?'votre position':'gare d’Armentières'):escape(p.station))+'</span><strong>'+hhmm(departure)+'</strong></div><div><span>Arrivée '+(trainDayLabel(arrival,day)?trainDayLabel(arrival,day)+' · ':'· ')+(result.leg==='out'?escape(p.station):'gare d’Armentières')+'</span><strong>'+hhmm(arrival)+'</strong></div><p>'+Math.ceil((arrival-departure)/60)+' min au total · '+(roadOk?'Voiture + train + métro':'1 correspondance')+'</p></section>';
-  if(t){const st=trainStatus(t);html+='<p class="journey-direction">TER '+escape(t.number)+' · '+escape(st.detail)+(t.platform?' · Voie '+escape(t.platform):'')+'</p>';
+  // Carte « Live Activity » : compte à rebours, progression sur l’heure qui précède, horaires et statut SNCF.
+  const nowSecs=parisClock(now).minute*60+now.getUTCSeconds();const leaveAt=result.leg==='out'&&t&&trainSeconds(t,'departure',day)>=nowSecs?departure:m.departure-access*60;const delta=Math.ceil((leaveAt-nowSecs)/60);
+  const big=blocked?'À vérifier':result.past?'Parti':result.current?(delta>0?(delta>=60?Math.floor(delta/60)+' h '+String(delta%60).padStart(2,'0'):delta+' min'):'Maintenant'):escape(day.split('-').reverse().slice(0,2).join('/'));
+  const caption=blocked?'trajet théorique à revalider':result.past?'train déjà parti · affiché à titre indicatif':result.current?(delta>0?'avant de partir':'départ imminent · vérifiez le passage'):'prévision à la date choisie';
+  const st=t?trainStatus(t):null;
+  html+='<section class="trip-overview" aria-label="Horaires du trajet"><div class="countdown"><strong>'+big+'</strong><span>'+caption+'</span></div>'+(result.current&&!result.past&&delta>0&&delta<=60?'<div class="progress" aria-hidden="true"><i style="width:'+Math.round((1-delta/60)*100)+'%"></i></div>':'')+'<div class="times"><div><span>Départ '+(trainDayLabel(departure,day)?trainDayLabel(departure,day)+' · ':'· ')+(result.leg==='out'?(roadOk?'votre position':'Armentières'):escape(p.station))+'</span><strong>'+hhmm(departure)+'</strong></div><i aria-hidden="true">→</i><div><span>Arrivée '+(trainDayLabel(arrival,day)?trainDayLabel(arrival,day)+' · ':'· ')+(result.leg==='out'?escape(p.station):'Armentières')+'</span><strong>'+hhmm(arrival)+'</strong></div></div>'+(t?'<div class="pills"><span class="pill">TER '+escape(t.number)+'</span><span class="pill '+st.tone+'">'+escape(st.label)+'</span>'+(t.platform?'<span class="pill">Voie '+escape(t.platform)+'</span>':'')+'<span class="pill">Métro '+p.line+'</span></div>':'')+'<p>'+Math.ceil((arrival-departure)/60)+' min au total · '+(roadOk?'voiture, train et métro':'1 correspondance')+' · '+(result.leg==='out'?'recalculé si le train change d’horaire':'marges de marche et de sécurité incluses')+'</p></section>';
+  if(t){html+='<p class="journey-direction">TER '+escape(t.number)+' · '+escape(st.detail)+(t.platform?' · Voie '+escape(t.platform):'')+'</p>';
    if(t.realtime&&t.delay>=5)html+='<div class="train-alert">Retard SNCF de '+t.delay+' min : départ prévu '+hhmm(trainSeconds({...t,expectedDeparture:undefined},'departure',day))+', annoncé '+hhmm(trainSeconds(t,'departure',day))+'. La correspondance est recalculée.</div>';
    if(result.past)html+='<div class="train-alert">Ce train est déjà parti : correspondance affichée à titre indicatif.</div>';
    else if(roadOk&&result.leg==='out'&&trainSeconds(t,'departure',day)<parisClock(now).minute*60+now.getUTCSeconds()+road.totalSeconds&&result.current)html+='<div class="train-alert">Avec votre position, il fallait partir à '+hhmm(trainSeconds(t,'departure',day)-road.totalSeconds)+' : ce train risque de ne plus être atteignable. Choix conservé car le filtre de position '+(filterRoad?'ne s’applique pas à un train choisi dans la liste':'est désactivé')+'.</div>';
@@ -137,10 +144,8 @@ function render(){
   const connector='<span class="glance-walk">'+icon('walk')+'<span>→</span></span>';
   const rail=glance(trainSeconds(t,'departure',day),'train','TER '+escape(t.number));
   const tube=glance(m.departure,'metro',p.line,p.line);
-  html+='<div class="route-glance" role="group" aria-label="Résumé du parcours">'+(result.leg==='out'?(roadOk?glance(departure,'car','Voiture')+connector:'')+rail+connector+tube:tube+connector+rail)+'</div>';
-  const routeDetail='<details class="route-card" aria-label="Étapes du parcours"><summary><span>Détail des '+steps.length+' étapes</span><span aria-hidden="true">⌄</span></summary><ol class="journey-timeline">'+steps.join('')+'</ol></details>';
-  const currentSeconds=parisClock(now).minute*60+now.getUTCSeconds();const nextDeparture=result.leg==='out'&&t&&trainSeconds(t,'departure',day)>=currentSeconds?departure:m.departure-access*60;const delta=Math.ceil((nextDeparture-currentSeconds)/60);
-  html+='<div class="journey-summary">'+(blocked?'Trajet théorique à revalider':result.past?'Train déjà parti · trajet affiché à titre indicatif':result.current?(delta>0?'Départ dans '+(delta>=60?Math.floor(delta/60)+' h '+String(delta%60).padStart(2,'0'):delta+' min'):'Départ imminent ou déjà effectué · vérifiez le passage'):'Prévision pour le '+escape(day.split('-').reverse().join('/')))+'<span>'+ (result.leg==='out'?'La correspondance se recalcule si l’arrivée du train change.':'Métro et train calculés avec vos marges de marche et de sécurité.')+'</span></div>';
+  html+='<div class="route-glance glass" role="group" aria-label="Résumé du parcours">'+(result.leg==='out'?(roadOk?glance(departure,'car','Voiture')+connector:'')+rail+connector+tube:tube+connector+rail)+'</div>';
+  const routeDetail='<details class="route-card glass" aria-label="Étapes du parcours"><summary><span>Détail des '+steps.length+' étapes</span><span aria-hidden="true">⌄</span></summary><ol class="journey-timeline">'+steps.join('')+'</ol></details>';
   html+=routeDetail;
  }
  html+='<p class="journey-description">Métro : horaires prévus. Les trois prochains trains sont actualisés selon l’heure de Paris, sans créneau fixe. Les retards disponibles et vos marges sont pris en compte.</p>';
