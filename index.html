@@ -223,6 +223,29 @@ details>summary::-webkit-details-marker{display:none}
 .sources p{margin:0 18px 14px}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin:18px 4px 0;font-size:12px;color:var(--faint)}
 
+
+/* Trajet du jour en haut de l’écran, version compacte */
+.journey-top{margin-top:12px}
+#journey-result{margin-top:0}
+.journey-heading h2{font-size:17px}
+.journey-kicker{font-size:11px;margin-bottom:0}
+.journey-heading .line-badge{min-width:30px;height:30px;font-size:12px}
+.trip-overview{margin:8px 0;padding:16px 18px;border-radius:24px}
+.countdown strong{font-size:40px;letter-spacing:-1.5px}
+.countdown span{font-size:13px}
+.progress{margin:10px 0 2px;height:5px}
+.times{margin-top:10px}
+.times strong{font-size:24px}
+.trip-overview .pills{margin-top:10px}
+.trip-overview p{margin-top:10px;padding-top:10px;font-size:12px}
+.trip-overview.alert{background:radial-gradient(120% 90% at 100% 0%,#ffffff26,transparent 55%),linear-gradient(140deg,#ff8a1f,#c2410c);box-shadow:0 18px 40px #c2410c40}
+.route-glance{margin:8px 0;padding:10px 14px}
+.route-card{margin:8px 0}
+.datebar{margin-top:0}
+.live{margin:8px 0 12px}
+.journey-mode-label{margin:-6px 4px 8px}
+
+.journey-kicker .head-status{margin-left:6px;padding:2px 8px;font-size:11px;vertical-align:1px}
 /* Barre d’onglets flottante */
 .tabbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:6;transform:translateX(-50%);display:flex;gap:4px;padding:5px;border-radius:999px}
 .tabbar a{display:flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;color:var(--ink);text-decoration:none;font-size:13px;font-weight:650}
@@ -241,6 +264,14 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   <button type="button" data-profile="richard" aria-pressed="true"><span class="line-badge M2">M2</span><span class="who">Richard · M2<span>Mons Sarts</span></span></button>
   <button type="button" data-profile="louis" aria-pressed="false"><span class="line-badge M1">M1</span><span class="who">Louis · M1<span>Pont de Bois</span></span></button>
  </div>
+</section>
+
+
+<section id="journey-panel" class="journey-top" aria-label="Votre correspondance">
+ <div id="trajet"></div><div id="journey-result" aria-live="polite" aria-atomic="true"><p>Chargement de votre trajet…</p></div>
+ <div class="section">
+ <h2 class="section-title" id="departs">Départs <small id="next-trains-label">Prochains trains</small></h2>
+ <div id="journey-mode-label" class="journey-mode-label">Calcul selon l’heure de Paris</div>
  <div class="datebar">
   <button id="prev" aria-label="Jour précédent">‹</button>
   <input type="date" id="date" aria-label="Date des voyages">
@@ -249,9 +280,21 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   <span id="daylabel"></span>
  </div>
  <div class="live" role="status"><span class="dot" id="dot"></span><span id="connection">Chargement des horaires de train…</span></div>
-</section>
-
-<details id="road-panel" class="glass disclosure road-panel" hidden>
+ </div>
+ <div id="next-trains" class="glass" role="group" aria-labelledby="next-trains-label"></div>
+ <section id="sncf-info" class="sncf-info glass" aria-label="Informations SNCF" aria-live="polite" hidden></section>
+ <details id="all-trains-panel" class="glass disclosure all-trains">
+  <summary><span id="all-trains-label">Choisir un autre train de la journée</span></summary>
+  <div class="dir-switch" role="group" aria-label="Sens du trajet">
+   <button type="button" data-dir="auto" aria-pressed="true">Auto</button>
+   <button type="button" data-dir="out" aria-pressed="false">→ Lille</button>
+   <button type="button" data-dir="back" aria-pressed="false">→ Armentières</button>
+  </div>
+  <p class="all-trains-hint">Tous les trains du jour, sans tenir compte de l’heure actuelle ni de votre position.</p>
+  <div id="all-trains" role="group" aria-label="Tous les trains de la journée"></div>
+  <button type="button" id="train-auto" class="train-auto" hidden>Revenir au train conseillé</button>
+ </details>
+ <details id="road-panel" class="glass disclosure road-panel" hidden>
  <summary><span class="road-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v6H4zM6.5 17v2M17.5 17v2"/><circle cx="7.5" cy="14" r=".8" fill="currentColor"/><circle cx="16.5" cy="14" r=".8" fill="currentColor"/></svg>Accès en voiture</span><span class="meta" id="road-summary-margins">marges 15 min</span></summary>
  <div class="road-body">
   <div class="road-actions">
@@ -272,24 +315,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
   </details>
  </div>
 </details>
-
-<section id="journey-panel" class="section" aria-label="Votre correspondance">
- <h2 class="section-title" id="departs">Départs <small id="next-trains-label">Prochains trains</small></h2>
- <div id="journey-mode-label" class="journey-mode-label">Calcul selon l’heure de Paris</div>
- <div id="next-trains" class="glass" role="group" aria-labelledby="next-trains-label"></div>
- <details id="all-trains-panel" class="glass disclosure all-trains">
-  <summary><span id="all-trains-label">Choisir un autre train de la journée</span></summary>
-  <div class="dir-switch" role="group" aria-label="Sens du trajet">
-   <button type="button" data-dir="auto" aria-pressed="true">Auto</button>
-   <button type="button" data-dir="out" aria-pressed="false">→ Lille</button>
-   <button type="button" data-dir="back" aria-pressed="false">→ Armentières</button>
-  </div>
-  <p class="all-trains-hint">Tous les trains du jour, sans tenir compte de l’heure actuelle ni de votre position.</p>
-  <div id="all-trains" role="group" aria-label="Tous les trains de la journée"></div>
-  <button type="button" id="train-auto" class="train-auto" hidden>Revenir au train conseillé</button>
- </details>
- <section id="sncf-info" class="sncf-info glass" aria-label="Informations SNCF" aria-live="polite" hidden></section>
- <div id="trajet"></div><div id="journey-result" aria-live="polite" aria-atomic="true"><p>Chargement de votre trajet…</p></div>
  <details class="glass disclosure journey-settings">
   <summary>Marges de correspondance</summary>
   <div class="fields">
@@ -319,6 +344,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;ma
 </footer>
 </main>
 </div>
-<nav class="tabbar glass" aria-label="Sections"><a href="#departs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Départs</a><a href="#trajet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg>Trajet</a><a href="#trafic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M4.6 6.6l2 2M17.4 15.4l2 2M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>Trafic</a></nav>
-<script type="module" src="./js/app.e0d92db692ce.mjs"></script>
+<nav class="tabbar glass" aria-label="Sections"><a href="#trajet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg>Trajet</a><a href="#departs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Départs</a><a href="#trafic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v3M12 18v3M4.6 6.6l2 2M17.4 15.4l2 2M3 12h3M18 12h3"/><circle cx="12" cy="12" r="3"/></svg>Trafic</a></nav>
+<script type="module" src="./js/app.f1ea3c8874bc.mjs"></script>
 </html>
