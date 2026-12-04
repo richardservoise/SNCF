@@ -1,4 +1,4 @@
-import {parisClock} from './watch.fe53524d1a8a.mjs';
+import {parisClock} from './watch.dff1997d437f.mjs';
 export const STATION={longitude:2.8775,latitude:50.68047};
 export const ROAD_MAX_AGE=15*60*1000;
 export function roadMorning(day,now=new Date()){const clock=parisClock(now);return day!==clock.date||clock.minute<720}
@@ -20,23 +20,26 @@ export async function fetchRoad(coords,{fetcher=fetch,now=Date.now()}={}){
  }catch(e){if(e.message.startsWith('Position'))throw e;throw Error('Calcul routier indisponible. Réessayez ou saisissez votre temps de route.')}finally{clearTimeout(timer)}
 }
 // Position utilisée sur demande uniquement : aucune coordonnée conservée.
-let route=null,enabled=false,busy=false,message='',revision=0,changed=()=>{};
+let route=null,enabled=false,busy=false,message='',revision=0,changed=()=>{},filter=true;
 const $=id=>document.getElementById(id);
 const minutes=(id,fallback)=>{const raw=$(id).value;if(raw.trim()==='')return fallback;const n=Number(raw);return Number.isFinite(n)?Math.max(0,Math.min(60,n)):fallback};
 export function currentRoad(day,now=new Date()){
  const morning=roadMorning(day,now);$('road-panel').hidden=!morning;
  const active=morning&&enabled,parking=minutes('road-parking',10),buffer=minutes('road-buffer',5),access=roadAccess(route,parking,buffer,+now);
+ const filterBox=document.getElementById('road-filter');if(filterBox)filterBox.checked=filter;
  $('road-locate').disabled=busy;$('road-manual-apply').disabled=busy;
  $('road-reset').hidden=!enabled;
  $('road-summary-margins').textContent='+'+buffer+' min prudence · +'+parking+' min parking';
  $('road-margins-label').textContent='Marges : '+buffer+' min prudence + '+parking+' min parking / quai';
- $('road-status').textContent=busy?message:active&&!access?(message||'Estimation expirée : recalculez la route.') :active?Math.ceil(route.durationSeconds/60)+' min de route · +'+(parking+buffer)+' min de marges · sans bouchons en direct':message||'Option voiture · matin uniquement';
+ $('road-status').textContent=busy?message:active&&!access?(message||'Estimation expirée : recalculez la route.') :active?Math.ceil(route.durationSeconds/60)+' min de route · +'+(parking+buffer)+' min de marges · sans bouchons en direct'+(filter?'':' · indicatif, tous les trains restent proposés'):message||'Option voiture · matin uniquement';
 
- return {active,blocked:active&&!access,...(access||{})};
+ // filter=false : la position reste indicative, les trains ne sont plus écartés selon le temps de route.
+ return {active,filter,blocked:active&&filter&&!access,...(access||{})};
 }
+const saveRoad=()=>{try{localStorage.setItem('mes-trains-road-margins',JSON.stringify({parking:minutes('road-parking',10),buffer:minutes('road-buffer',5),filter}))}catch{}};
 export function initRoad(onChange){
  changed=onChange;
- try{const settings=JSON.parse(localStorage.getItem('mes-trains-road-margins')||'{}');for(const [id,key] of [['road-parking','parking'],['road-buffer','buffer']])if(Number.isFinite(settings[key])&&settings[key]>=0&&settings[key]<=60)$(id).value=settings[key]}catch{}
+ try{const settings=JSON.parse(localStorage.getItem('mes-trains-road-margins')||'{}');if(typeof settings.filter==='boolean')filter=settings.filter;for(const [id,key] of [['road-parking','parking'],['road-buffer','buffer']])if(Number.isFinite(settings[key])&&settings[key]>=0&&settings[key]<=60)$(id).value=settings[key]}catch{}
 
  $('road-locate').onclick=()=>{
   if(busy)return;const request=++revision;enabled=true;route=null;busy=true;message='Recherche de votre position…';changed();
@@ -52,5 +55,6 @@ export function initRoad(onChange){
   revision++;busy=false;enabled=true;route={durationSeconds:n*60,checkedAt:Date.now(),source:'manual'};message='';$('road-panel').open=false;changed();
  };
  $('road-reset').onclick=()=>{revision++;busy=false;enabled=false;route=null;message='';changed()};
- for(const id of ['road-parking','road-buffer'])$(id).onchange=()=>{$(id).value=minutes(id,id==='road-parking'?10:5);try{localStorage.setItem('mes-trains-road-margins',JSON.stringify({parking:minutes('road-parking',10),buffer:minutes('road-buffer',5)}))}catch{}changed()};
+ for(const id of ['road-parking','road-buffer'])$(id).onchange=()=>{$(id).value=minutes(id,id==='road-parking'?10:5);saveRoad();changed()};
+ const filterBox=document.getElementById('road-filter');if(filterBox)filterBox.onchange=()=>{filter=filterBox.checked;saveRoad();changed()};
 }

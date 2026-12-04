@@ -16,13 +16,17 @@ export function metroTrips(data,profile,leg,day){
  }
  return result.sort((a,b)=>a.departure-b.departure);
 }
-export function planJourney({trains,metro,profile='richard',mode='auto',day,now=new Date(),walk=5,safety=5,access=0,trainId='auto',originAccess=0}){
- const clock=parisClock(now),current=day===clock.date,nowSeconds=current?clock.minute*60+now.getUTCSeconds():0;
+export function planJourney({trains,metro,profile='richard',mode='auto',day,now=new Date(),walk=5,safety=5,access=0,trainId='auto',originAccess=0,free=false}){
+ const clock=parisClock(now),current=day===clock.date,realNow=current?clock.minute*60+now.getUTCSeconds():0;
  const leg=mode==='auto'?travelLeg(day,now):mode;
  const options={profile,leg,day,walk,safety,access,current};
  const allTrains=trains.filter(t=>t.direction===(leg==='out'?'morning':'evening'));
  const selected=trainId!=='auto'?allTrains.find(t=>trainKey(t)===trainId||t.number+'-'+t.departure===trainId):null;
- if(selected?.cancelled)return {...options,error:'train-cancelled',trains:allTrains};
+ if(selected?.cancelled){const from=trainSeconds(selected,'departure',day);const alternative=allTrains.filter(t=>!t.cancelled&&trainSeconds(t,'departure',day)>=Math.max(from-20*60,realNow)).sort((a,b)=>trainSeconds(a,'departure',day)-trainSeconds(b,'departure',day))[0]||null;return {...options,train:selected,alternative,error:'train-cancelled',trains:allTrains}}
+ // Choix libre : un train choisi explicitement est calculé sans tenir compte de l’heure actuelle.
+ const ignoreClock=free&&!!selected,nowSeconds=ignoreClock?-86400:realNow;
+ const past=!!selected&&current&&trainSeconds(selected,'departure',day)<realNow;
+ Object.assign(options,{free:ignoreClock,past});
  if(trainId!=='auto'&&!selected)return {...options,error:'train-missing',trains:allTrains};
  const available=nextTrains(allTrains,day,now);
  if(day<metro.from||day>metro.to)return {...options,error:'metro-date',trains:allTrains};
@@ -34,7 +38,9 @@ export function planJourney({trains,metro,profile='richard',mode='auto',day,now=
  }
  metros.sort((a,b)=>a.departure-b.departure);
  if(leg==='out'){
-  if(selected&&originAccess>0&&trainSeconds(selected,'departure',day)<nowSeconds+originAccess)return {...options,error:'missed-connection',trains:available};
+  const roadLate=!!selected&&originAccess>0&&trainSeconds(selected,'departure',day)<realNow+originAccess;
+  if(roadLate&&!ignoreClock)return {...options,error:'missed-connection',trains:available};
+  options.roadLate=roadLate;
   const accessible=available.filter(t=>trainSeconds(t,'departure',day)>=nowSeconds+Math.max(0,originAccess));
   const candidates=(selected?[selected]:accessible).map(train=>{const ready=Math.max(nowSeconds,trainSeconds(train,'arrival',day))+walk*60;const next=metros.find(m=>m.departure>=ready);return {train,ready,metro:next}}).filter(x=>x.metro).sort((a,b)=>a.metro.arrival-b.metro.arrival||trainSeconds(a.train,'departure',day)-trainSeconds(b.train,'departure',day));
   const best=candidates[0];

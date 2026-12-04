@@ -23,3 +23,11 @@ export function trainDayLabel(seconds,day){
  if(offset===1)return 'Demain';
  return addDays(day,offset).split('-').reverse().slice(0,2).join('/');
 }
+// Tous les trains d’une journée (00:00 → 23:59, heure de Paris) pour un sens, supprimés compris.
+// Sert au choix libre d’un train, indépendamment de l’heure actuelle et de la géolocalisation.
+export function dayTrains(trains,day,{direction}={}){
+ const seen=new Set();
+ return trains.filter(t=>{if(direction&&t.direction!==direction)return false;const s=trainSeconds({...t,expectedDeparture:undefined},'departure',day);return s>=0&&s<86400})
+ .sort((a,b)=>trainSeconds({...a,expectedDeparture:undefined},'departure',day)-trainSeconds({...b,expectedDeparture:undefined},'departure',day)||String(a.number).localeCompare(String(b.number)))
+ .filter(t=>{const key=trainKey(t);if(seen.has(key))return false;seen.add(key);return true});
+}

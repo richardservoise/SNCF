@@ -1,5 +1,5 @@
-import {updateJourney,initJourney} from './journey-ui.fe53524d1a8a.mjs';
-import {getTrainData} from './data.fe53524d1a8a.mjs';
+import {updateJourney,initJourney} from './journey-ui.dff1997d437f.mjs';
+import {getTrainData} from './data.dff1997d437f.mjs';
 const $=id=>document.getElementById(id);const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Paris'}).format(new Date());$('date').value=today();let pending=false,seq=0,controller,latestRender,followToday=true;
 const time=s=>s?new Intl.DateTimeFormat('fr-FR',{timeZone:'Europe/Paris',hour:'2-digit',minute:'2-digit'}).format(new Date(s)):'';
 function render(data,day,waiting){latestRender={data,day,waiting};

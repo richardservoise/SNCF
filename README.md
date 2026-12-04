@@ -7,7 +7,10 @@ Version **100 % statique pour GitHub Pages**, sans serveur privé, sans clé API
 - Sens automatique conservé : vers Lille avant midi, vers Armentières après midi. Deux profils : Richard (M2 rouge, Mons Sarts), Louis (M1 jaune, Pont de Bois).
 - Toucher un des trois horaires affiche sa correspondance. Par défaut, le trajet conseillé est choisi parmi ces trois trains, avec les marges voiture, marche et métro. Un train trop proche peut être non atteignable depuis votre station ou position.
 - Les trois choix évoluent toutes les 15 secondes tant que la page est visible ; les sources sont relues toutes les 2 minutes. En fin de journée, les prochains jours complètent les trois choix, avec la mention « Demain » ou la date. À la limite du fichier horaires, moins de trois départs peuvent être disponibles.
-- Interface iPhone compacte, sans boutons de sens et sans liste déroulante. Horaires et pictogrammes prioritaires ; détail des étapes replié.
+- **Choix libre du train (v3)** : le panneau « Choisir un autre train de la journée » liste tous les trains du jour (passés, supprimés et ajoutés compris), dans le sens automatique ou forcé (Vers Lille / Vers Armentières). Un train choisi ainsi est calculé **sans tenir compte de l’heure actuelle ni de la géolocalisation** ; un avertissement indique s’il est déjà parti ou s’il n’est plus atteignable depuis votre position. « Revenir au train conseillé » rétablit le mode automatique.
+- **Géolocalisation optionnelle** : la case « Ne proposer que les trains atteignables depuis ma position » (cochée par défaut, mémorisée) peut être décochée ; la route reste alors indicative et n’écarte plus aucun train.
+- **Infos SNCF (v3)** : encadré dédié au sens affiché avec retards au départ **et à l’arrivée**, suppressions, suppressions partielles (terminus modifié, gare non desservie), trains ajoutés (`ExtraJourney`), voie, prévision incertaine, et messages de perturbation SNCF (travaux, incidents, mouvements sociaux) issus du flux SIRI Lite *Situation Exchange*. Un train supprimé choisi affiche un autre train possible.
+- Interface iPhone compacte ; le choix du sens n’apparaît que dans le panneau de choix libre. Horaires et pictogrammes prioritaires ; détail des étapes replié.
 - Accès voiture du matin facultatif, géolocalisation sur demande (OSRM) ou durée saisie ; 5 min de prudence et 10 min de stationnement/accès au quai par défaut, réglables. Estimation sans bouchons en direct, valable 15 min. La position n’est pas conservée par l’app.
 - Marche à Lille-Flandres : 5 min ; sécurité avant le train retour : 5 min ; accès à la station métro : 0 min par défaut. Profil et marges mémorisés localement.
 - Les horaires métro sont prévus. Trafic : vert si aucune alerte reçue dans un flux frais, rouge avec motif si incident récent, ambre si non confirmé.
@@ -68,6 +71,8 @@ La source couvre surtout les 60 prochaines minutes. Sa couverture TER peut être
 
 **Suivi.** L’heure de Paris est utilisée quelle que soit la zone de l’appareil. À 7h10, le premier départ encore accessible est surveillé (7h13 dans l’exemple du 27 octobre 2026). Les retards annoncés changent l’ordre de sélection, les trains supprimés sont écartés. La minute de départ est conservée jusqu’à la minute suivante. Le suivi se réévalue toutes les 15 secondes. La page doit rester ouverte et visible ; aucune notification en arrière-plan n’est configurée.
 
+**Messages SNCF.** `js/alerts.mjs` lit `https://proxy.transport.data.gouv.fr/resource/sncf-siri-lite-situation-exchange` (toutes les 2 min, page visible). Seuls les messages qui citent nos trains, la gare d’Armentières, ou Lille-Flandres sans train précis, et valides le jour affiché, sont conservés. Texte nettoyé, jamais interprété comme HTML. Si la source est indisponible ou refuse les appels CORS, l’encadré l’indique et le lien Info trafic TER Hauts-de-France reste affiché.
+
 ## Fichiers
 
 - `index.html` : interface et styles responsive.
@@ -77,7 +82,8 @@ La source couvre surtout les 60 prochaines minutes. Sa couverture TER peut être
 - `js/journey-ui.mjs` : profils, réglages, chronologie et trafic.
 - `js/traffic.mjs` : accès et contrôle de fraîcheur des perturbations Ilévia.
 - `js/data.mjs` : lecture du fichier horaires et fenêtre de suivi.
-- `js/realtime.mjs` : lecture du flux SNCF, retards et suppressions.
+- `js/realtime.mjs` : lecture du flux SNCF : retards départ/arrivée, suppressions totales ou partielles, trains ajoutés, voie.
+- `js/alerts.mjs` : messages de perturbation SNCF (SIRI Situation Exchange).
 - `scripts/update_schedule.py` : extraction des trajets train depuis le GTFS SNCF.
 - `scripts/update_metro.py` : extraction des quatre trajets métro Ilévia.
 - `.github/workflows/pages.yml` : actualisation et déploiement Pages.
