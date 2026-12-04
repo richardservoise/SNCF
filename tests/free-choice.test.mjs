@@ -32,3 +32,16 @@ test('Train choisi supprimé : alternative proposée',()=>{
  const p=planJourney({trains:data,metro,day,now:at('07:00'),trainId:key('m2'),free:true});
  assert.equal(p.error,'train-cancelled');assert.equal(p.alternative.number,'m3');
 });
+const back={from:day,to:'2027-01-01',services:{s:['20261027']},groups:{'M2-out':[],'M2-back':[row('k1','16:50','16:54','Saint-Philibert'),row('k2','16:58','17:02','Saint-Philibert'),row('k3','17:06','17:10','Saint-Philibert')]}};
+const evening=[{number:'r1',direction:'evening',departure:'17:13',arrival:'17:27',serviceDate:day}];
+test('Retour : un retard annoncé ne fait jamais partir plus tard',()=>{
+ const late=evening.map(t=>({...t,realtime:true,delay:10,expectedDeparture:day+'T17:23:00+01:00'}));
+ const p=planJourney({trains:late,metro:back,day,now:at('16:40')});
+ assert.equal(p.metro.id,'k2');assert.equal(p.slack,6);
+ const early=evening.map(t=>({...t,realtime:true,delay:-3,expectedDeparture:day+'T17:10:00+01:00'}));
+ assert.equal(planJourney({trains:early,metro:back,day,now:at('16:40')}).metro.id,'k1');
+});
+test('Retour : marge métro renforcée en cas d’incident Ilévia',()=>{
+ const p=planJourney({trains:evening,metro:back,day,now:at('16:40'),metroBuffer:5});
+ assert.equal(p.metro.id,'k1');assert.equal(p.metroBuffer,5);assert.equal(p.slack,14);
+});

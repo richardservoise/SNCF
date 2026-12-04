@@ -16,7 +16,7 @@ export function metroTrips(data,profile,leg,day){
  }
  return result.sort((a,b)=>a.departure-b.departure);
 }
-export function planJourney({trains,metro,profile='richard',mode='auto',day,now=new Date(),walk=5,safety=5,access=0,trainId='auto',originAccess=0,free=false}){
+export function planJourney({trains,metro,profile='richard',mode='auto',day,now=new Date(),walk=5,safety=5,access=0,trainId='auto',originAccess=0,free=false,metroBuffer=0}){
  const clock=parisClock(now),current=day===clock.date,realNow=current?clock.minute*60+now.getUTCSeconds():0;
  const leg=mode==='auto'?travelLeg(day,now):mode;
  const options={profile,leg,day,walk,safety,access,current};
@@ -46,16 +46,21 @@ export function planJourney({trains,metro,profile='richard',mode='auto',day,now=
   const best=candidates[0];
   return {...options,...best,error:best?null:accessible.length?'no-metro':'no-train',trains:allTrains};
  }
+ // Retour : le métro est calé sur l’horaire PRÉVU du train (ou plus tôt s’il est avancé), jamais sur un
+ // retard annoncé qui peut être rattrapé ou corrigé. La marge métro augmente si Ilévia signale un incident.
+ const catchBy=t=>Math.min(trainSeconds({...t,expectedDeparture:undefined},'departure',day),trainSeconds(t,'departure',day));
+ const margin=(walk+safety+Math.max(0,metroBuffer))*60;
+ options.metroBuffer=Math.max(0,metroBuffer);
  const ready=nowSeconds+access*60;
  const eligible=metros.filter(m=>m.departure>=ready);
  if(selected){
-  const departure=trainSeconds(selected,'departure',day);
-  const feasible=eligible.filter(m=>m.arrival+(walk+safety)*60<=departure);
+  const departure=catchBy(selected);
+  const feasible=eligible.filter(m=>m.arrival+margin<=departure);
   const next=feasible.at(-1);
   return {...options,train:selected,metro:next,ready,error:next?null:'missed-connection',latest:true,slack:next?(departure-next.arrival-walk*60)/60:null,trains:allTrains};
  }
- const candidates=available.map(train=>{const departure=trainSeconds(train,'departure',day);const next=eligible.filter(m=>m.arrival+(walk+safety)*60<=departure).at(-1);return {train,metro:next}}).filter(x=>x.metro).sort((a,b)=>trainSeconds(a.train,'arrival',day)-trainSeconds(b.train,'arrival',day)||b.metro.departure-a.metro.departure);
+ const candidates=available.map(train=>{const departure=catchBy(train);const next=eligible.filter(m=>m.arrival+margin<=departure).at(-1);return {train,metro:next}}).filter(x=>x.metro).sort((a,b)=>trainSeconds(a.train,'arrival',day)-trainSeconds(b.train,'arrival',day)||b.metro.departure-a.metro.departure);
  const best=candidates[0];
- if(best)return {...options,...best,ready,error:null,leaveLater:best.metro.departure>ready+60,slack:(trainSeconds(best.train,'departure',day)-best.metro.arrival-walk*60)/60,trains:allTrains};
+ if(best)return {...options,...best,ready,error:null,leaveLater:best.metro.departure>ready+60,slack:(catchBy(best.train)-best.metro.arrival-walk*60)/60,trains:allTrains};
  return {...options,ready,error:eligible.length?'no-train':'no-metro',trains:allTrains};
 }
