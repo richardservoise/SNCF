@@ -45,3 +45,11 @@ test('Texte nettoyé sans HTML exécutable',()=>{
  const s=parseSituation(sx('X','<ValidityPeriod><StartTime>2026-10-28T05:00:00Z</StartTime></ValidityPeriod><Summary>Demain</Summary>'));
  assert.equal(activeOn(s,day,now),false);assert.equal(activeOn(s,'2026-10-28',now),true);
 });
+test('Messages SNCF multilingues : seule la version française est affichée',()=>{
+ const s=parseSituation(sx('L','<Summary xml:lang="EN">Signal failure near Lille</Summary><Summary xml:lang="FR">Panne de signalisation près de Lille</Summary><Description xml:lang="en">Delays expected.</Description><Description xml:lang="fr">Retards à prévoir.</Description><ReasonName xml:lang="EN">Signal failure</ReasonName><EquipmentReason>signalProblem</EquipmentReason>'));
+ assert.equal(s.summary,'Panne de signalisation près de Lille');assert.equal(s.description,'Retards à prévoir.');assert.equal(s.reason,'Problème de signalisation');
+ const english=parseSituation(sx('E','<Summary xml:lang="EN">Strike</Summary><PersonnelReason>industrialAction</PersonnelReason>'));
+ assert.equal(english.summary,'');assert.equal(english.reason,'Mouvement social');
+ const plain=parseSituation(sx('P','<Summary>Travaux en gare</Summary><MiscellaneousReason>someNewCode</MiscellaneousReason>'));
+ assert.equal(plain.summary,'Travaux en gare');assert.equal(plain.reason,'Perturbation');
+});

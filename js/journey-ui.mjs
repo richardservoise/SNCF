@@ -72,7 +72,7 @@ function renderNextTrains(trains,day,now){
   const st=trainStatus(t);
   // Comme les écrans en gare : horaire prévu en grand, nouvel horaire et retard à part.
   const planned=trainSeconds({...t,expectedDeparture:undefined},'departure',day),moved=t.realtime&&hhmm(planned)!==hhmm(departure);
-  return '<button type="button" class="next-train '+(st.tone==='late'?'late':'')+'" data-train="'+escape(trainKey(t))+'" aria-pressed="'+(trainId===trainKey(t))+'" title="'+escape(st.detail)+'"><span class="next-train-day">'+(date||(t.added?'Ajouté':'Départ'))+'</span><strong>'+hhmm(planned)+(moved?'<em>prévu</em>':'')+'</strong><span class="nt-route"><b>'+(date?escape(date)+' · ':'')+(moved?'Départ réel '+hhmm(departure):'Arrivée '+hhmm(arrival))+'</b>TER '+escape(t.number)+(t.platform?' · voie '+escape(t.platform):'')+'</span><small class="pill '+st.tone+'">'+escape(st.label)+'</small></button>';
+  return '<button type="button" class="next-train '+(st.tone==='late'?'late':'')+'" data-train="'+escape(trainKey(t))+'" aria-pressed="'+(trainId===trainKey(t))+'" title="'+escape(st.detail)+'"><span class="next-train-day">'+(date||(t.added?'Ajouté':'Départ'))+'</span><strong>'+hhmm(planned)+(moved?'<em>prévu</em>':'')+'</strong><span class="nt-route"><b>'+(date?escape(date)+' · ':'')+(moved?'Départ annoncé à '+hhmm(departure):'Arrivée '+hhmm(arrival))+'</b>TER '+escape(t.number)+(t.platform?' · voie '+escape(t.platform):'')+'</span><small class="pill '+st.tone+'">'+escape(st.label)+'</small></button>';
  }).join(''):'<p class="next-train-empty">Aucun prochain départ disponible dans les horaires chargés.</p>';
  document.querySelectorAll('[data-train]').forEach(b=>b.onclick=()=>{trainId=b.dataset.train;free=b.dataset.free==='1';if(free)$('all-trains-panel').open=false;render()});
  renderSncfInfo(trains,day,now,direction);
@@ -92,7 +92,7 @@ function renderSncfInfo(trains,day,now,direction){
  let html='<h3>Infos SNCF · '+(direction==='morning'?'vers Lille':'vers Armentières')+'</h3>';
  if(issues.length)html+='<ul>'+issues.map(t=>{const st=trainStatus(t);return '<li><strong>'+hhmm(trainSeconds({...t,expectedDeparture:undefined},'departure',day))+'</strong> TER '+escape(t.number)+' : '+escape(st.detail)+(t.realtime&&!t.cancelled&&t.delay?' (départ '+hhmm(trainSeconds(t,'departure',day))+')':'')+'</li>'}).join('')+'</ul>';
  else if(live)html+='<p>Aucun retard ni suppression transmis pour les prochains trains.</p>';
- for(const m of messages.slice(0,5))html+='<details><summary>'+escape(m.summary||m.reason||'Message SNCF')+(m.trains.length?' · TER '+m.trains.map(escape).join(', '):'')+'</summary>'+(m.description?'<p>'+escape(m.description)+'</p>':'')+(m.periods[0]?.start?'<p class="muted">Du '+escape(localDate(m.periods[0].start))+(m.periods[0].end?' au '+escape(localDate(m.periods[0].end)):'')+'</p>':'')+'</details>';
+ for(const m of messages.slice(0,5))html+='<details><summary>'+escape(m.summary||m.reason||'Perturbation signalée par la SNCF')+(m.trains.length?' · TER '+m.trains.map(escape).join(', '):'')+'</summary>'+(m.reason&&m.summary&&m.reason!==m.summary?'<p>Cause : '+escape(m.reason)+'</p>':'')+(m.description?'<p>'+escape(m.description)+'</p>':'')+(m.periods[0]?.start?'<p class="muted">Du '+escape(localDate(m.periods[0].start))+(m.periods[0].end?' au '+escape(localDate(m.periods[0].end)):'')+'</p>':'')+'</details>';
  html+='<a href="'+SNCF_TRAFFIC_URL+'" target="_blank" rel="noopener">Info trafic TER Hauts-de-France ↗</a>';
  if(!sncfAlerts)html+=' <span class="muted">· messages SNCF non disponibles</span>';
  target.innerHTML=html;
@@ -156,7 +156,7 @@ function render(){
 }
 function situationNotes(t,day,now){
  const notes=alertsFor(sncfAlerts,[t],day,+now).filter(m=>m.trains.length);
- return notes.slice(0,3).map(m=>'<div class="train-alert"><strong>SNCF :</strong> '+escape(m.summary||m.reason)+(m.description&&m.description!==m.summary?'<br>'+escape(m.description.slice(0,280)):'')+'</div>').join('');
+ return notes.slice(0,3).map(m=>'<div class="train-alert"><strong>SNCF :</strong> '+escape(m.summary||m.reason||'Perturbation signalée')+(m.description&&m.description!==m.summary?'<br>'+escape(m.description.slice(0,280)):'')+'</div>').join('');
 }
 async function loadMetro(){
  if(!metroPromise)metroPromise=fetch(new URL('../data/metro.json',import.meta.url),{cache:'no-cache'}).then(async r=>{if(!r.ok)throw Error();const d=await r.json();if(!d.groups||!d.services)throw Error();metro=d;metroError=false;render();return d}).catch(()=>{metroError=true;metroPromise=null;render()});

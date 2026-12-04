@@ -10,12 +10,39 @@ const entities={amp:'&',lt:'<',gt:'>',quot:'"',apos:"'",nbsp:' '};
 export const cleanText=s=>String(s??'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')
  .replace(/&(?:#(\d+)|#x([0-9a-f]+)|(\w+));/gi,(m,d,h,n)=>d?String.fromCodePoint(+d):h?String.fromCodePoint(parseInt(h,16)):entities[n.toLowerCase()]??m)
  .replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,' ').replace(/[ \t]+/g,' ').replace(/\s*\n\s*/g,'\n').trim();
+// Les messages SNCF peuvent être fournis en plusieurs langues (xml:lang="FR", "EN"…) :
+// on garde la version française, sinon une version sans langue précisée, jamais une autre langue.
+export function localized(xml,name){
+ const all=[...xml.matchAll(new RegExp('<'+name+'((?:\\s[^>]*)?)>([\\s\\S]*?)</'+name+'>','g'))]
+  .map(m=>({lang:(m[1].match(/xml:lang\s*=\s*["']([^"']+)["']/i)?.[1]||'').toLowerCase(),text:m[2].trim()})).filter(x=>x.text);
+ return (all.find(x=>x.lang.startsWith('fr'))||all.find(x=>!x.lang))?.text??null;
+}
+// Causes normalisées SIRI (codes anglais) traduites en français.
+const REASONS={accident:'Accident',collision:'Collision',derailment:'Déraillement',fire:'Incendie',vandalism:'Acte de malveillance',sabotage:'Acte de malveillance',
+ trespass:'Personnes sur les voies',personUnderTrain:'Accident de personne',personHitByTrain:'Accident de personne',personIllOnVehicle:'Malaise d’un voyageur',illVehicleOccupants:'Malaise d’un voyageur',
+ animalOnTheLine:'Animal sur la voie',obstruction:'Obstacle sur la voie',routeBlockage:'Voie obstruée',securityAlert:'Alerte de sécurité',bombAlert:'Alerte de sécurité',suspectPackage:'Colis suspect',unattendedBag:'Bagage abandonné',
+ policeActivity:'Intervention des forces de l’ordre',policeOrder:'Intervention des forces de l’ordre',emergencyServicesCall:'Intervention des secours',emergencyServices:'Intervention des secours',
+ congestion:'Affluence',overcrowded:'Affluence exceptionnelle',specialEvent:'Événement exceptionnel',previousDisturbances:'Suite à une perturbation précédente',
+ signalProblem:'Problème de signalisation',signalFailure:'Panne de signalisation',technicalProblem:'Problème technique',breakDown:'Panne',engineFailure:'Panne de matériel',vehicleFailure:'Panne de matériel',
+ powerProblem:'Problème d’alimentation électrique',overheadLineFailure:'Panne de caténaire',overheadPowerLineFailure:'Panne de caténaire',levelCrossingFailure:'Incident de passage à niveau',levelCrossingIncident:'Incident de passage à niveau',
+ trackCircuit:'Problème d’équipement de voie',pointsProblem:'Problème d’aiguillage',pointsFailure:'Panne d’aiguillage',trafficManagementSystemFailure:'Panne du système de gestion du trafic',
+ constructionWork:'Travaux',repairWork:'Travaux de réparation',maintenanceWork:'Travaux de maintenance',emergencyEngineeringWork:'Travaux d’urgence',lateFinishToEngineeringWork:'Fin tardive de travaux',roadworks:'Travaux',
+ staffSickness:'Absence de personnel',staffAbsence:'Absence de personnel',staffShortage:'Manque de personnel',staffInWrongPlace:'Personnel indisponible',industrialAction:'Mouvement social',strike:'Grève',workToRule:'Mouvement social',unofficialIndustrialAction:'Mouvement social',
+ fog:'Brouillard',snowfall:'Neige',heavySnowFall:'Fortes chutes de neige',ice:'Verglas',frozen:'Gel',flooding:'Inondation',highWinds:'Vents violents',stormDamage:'Dégâts dus aux intempéries',storm:'Tempête',
+ fallenTreeOnTheLine:'Chute d’arbre sur la voie',landslide:'Glissement de terrain',leavesOnTheLine:'Feuilles sur la voie',lightningStrike:'Foudre',heatwave:'Fortes chaleurs',hot:'Fortes chaleurs',
+ undefinedProblem:'Cause non précisée',unknown:'Cause non précisée',miscellaneous:'Perturbation',undefinedAlarm:'Cause non précisée'};
+export function reasonText(code){
+ const raw=cleanText(code);if(!raw)return '';
+ if(REASONS[raw])return REASONS[raw];
+ // Code anglais inconnu (camelCase, sans espace ni accent) : libellé générique plutôt qu’un mot anglais.
+ return /^[a-z]+(?:[A-Z][a-z0-9]*)+$|^[a-z]+$/.test(raw)?'Perturbation':raw;
+}
 export function parseSituation(xml){
  const id=value(xml,'SituationNumber');if(!id)return null;
  const periods=[...xml.matchAll(/<ValidityPeriod>([\s\S]*?)<\/ValidityPeriod>/g)].map(m=>({start:value(m[1],'StartTime'),end:value(m[1],'EndTime')}));
  const affects=value(xml,'Affects')||'';
- return {id,summary:cleanText(value(xml,'Summary')),description:cleanText(value(xml,'Description')),
-  severity:value(xml,'Severity'),reason:cleanText(value(xml,'ReasonName')||value(xml,'MiscellaneousReason')||value(xml,'EquipmentReason')||value(xml,'PersonnelReason')||value(xml,'EnvironmentReason')||''),
+ return {id,summary:cleanText(localized(xml,'Summary')),description:cleanText(localized(xml,'Description')),
+  severity:value(xml,'Severity'),reason:cleanText(localized(xml,'ReasonName'))||reasonText(value(xml,'MiscellaneousReason')||value(xml,'EquipmentReason')||value(xml,'PersonnelReason')||value(xml,'EnvironmentReason')||value(xml,'UndefinedReason')||''),
   updated:value(xml,'VersionedAtTime')||value(xml,'CreationTime'),periods,
   stops:[...new Set(values(affects,'StopPointRef').concat(values(affects,'StopPlaceRef')).map(s=>s.match(/\d{8}/)?.[0]).filter(Boolean))],
   journeys:[...new Set(values(affects,'DatedVehicleJourneyRef').concat(values(affects,'VehicleJourneyRef'),values(affects,'TrainNumberRef')).map(s=>s.match(/\d{4,6}/)?.[0]).filter(Boolean))],
