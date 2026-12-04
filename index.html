@@ -1,12 +1,292 @@
-<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#163d32"><title>Mes trains · Armentières ↔ Lille</title><style>
-:root{--ink:#142d40;--muted:#657b88;--bg:#f3f5f3;--line:#dbe4e5;--lime:#0a756c}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%}button,input{font:inherit}button,a,summary{touch-action:manipulation}button{cursor:pointer}header{max-width:820px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:23px;font-weight:800;letter-spacing:-1px;display:flex;align-items:center;gap:9px}.icon{display:grid;place-items:center;width:36px;height:36px;background:#183948;color:#c9f4d2;border-radius:11px}.tag{font-size:9px;letter-spacing:1.5px;color:var(--muted)}main{max-width:820px;margin:auto;padding:5px 24px 32px}.hero{margin:0 0 20px}.eyebrow{color:#528079;font-size:9px;font-weight:700;letter-spacing:1.7px}.hero h1{font-size:34px;line-height:1.12;letter-spacing:-1.5px;margin:12px 0}.hero p{font-size:13px;line-height:1.7;color:var(--muted);margin:12px 0}.routeart{display:none}.family-controls{margin:20px 0 12px}.family-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.family-switch button{position:relative;text-align:left;background:white;color:var(--ink);border:1px solid var(--line);border-radius:14px;min-height:70px;padding:14px 13px 14px 20px;font-size:14px;font-weight:750}.family-switch button:before{content:"";position:absolute;left:0;top:16px;bottom:16px;width:4px;border-radius:0 3px 3px 0;background:#e12636}.family-switch button[data-profile=louis]:before{background:#fdc41f}.family-switch button span{display:block;font-size:11px;font-weight:400;margin-top:5px;line-height:1.5}.family-switch button[aria-pressed=true]{background:#e5efeb;border-color:#368778;box-shadow:0 0 0 1px #368778}.family-live-label{font-size:10px;color:var(--muted);line-height:1.6;margin:10px 2px}.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between;margin:18px 0 0}.datebox{display:flex;align-items:center;gap:2px;min-width:0}.datebox button{background:white;border:1px solid var(--line);color:var(--ink);border-radius:8px;min-width:38px;min-height:44px;font-size:12px;padding:8px}input{color:var(--ink);background:transparent;border:0;max-width:151px;font-size:16px;padding:7px;color-scheme:light}#today{font-size:11px}#daylabel{font-size:11px;color:var(--muted)}.refresh{border:0;color:white;background:#1d4852;border-radius:9px;min-height:44px;padding:10px 13px;font-size:12px;font-weight:700}.live{display:flex;gap:8px;align-items:center;min-height:30px;font-size:10px;color:var(--muted);line-height:1.5;padding:11px 2px}.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}.journey-planner{margin:8px 0 20px;padding:0;border:0;background:none}.journey-mode-label{font-size:10px;color:var(--muted);margin:10px 0}.journey-heading{display:flex;justify-content:space-between;gap:14px;align-items:center}.journey-kicker{font-size:9px;letter-spacing:1.5px;color:#648178;font-weight:750}.journey-heading h2{font-size:25px;line-height:1.25;letter-spacing:-.8px;margin:8px 0}.line-badge{display:inline-flex;justify-content:center;align-items:center;font-size:13px;font-weight:800;border-radius:8px;min-width:34px;padding:7px 8px;flex-shrink:0}.line-badge.M2{background:#e12636;color:white}.line-badge.M1{background:#fdc41f;color:#2f2a15}.journey-direction{font-size:11px;line-height:1.6;color:var(--muted);margin:8px 0 13px}.trip-overview{position:relative;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:26px;border-radius:21px;background:#153b49;color:white;box-shadow:0 10px 26px #163b4914;margin:19px 0 12px}.trip-overview:after{content:"→";position:absolute;top:55px;left:48%;color:#90b5b8;font-size:21px}.trip-overview div{min-width:0}.trip-overview strong{display:block;font-size:58px;line-height:1.2;font-weight:780;letter-spacing:-2.5px;font-variant-numeric:tabular-nums;margin:7px 0 3px}.trip-overview div:nth-child(2){text-align:right}.trip-overview div:nth-child(2) strong{color:#cef1ad}.trip-overview span{font-size:11px;color:#c1d5d8;line-height:1.5;display:block}.trip-overview p{grid-column:1/-1;border-top:1px solid #ffffff25;padding-top:15px;margin:4px 0 0;font-size:12px;font-weight:600;color:#d4e4df}.route-card{background:white;border:1px solid var(--line);border-radius:19px;margin:18px 0 0;padding:22px}.route-card-title{display:flex;justify-content:space-between;align-items:center;margin:0 0 24px}.route-card-title h3{font-size:16px;margin:0;letter-spacing:-.3px}.route-card-title>span{font-size:10px;color:var(--muted)}.journey-timeline{padding:0;margin:0;list-style:none}.journey-step{position:relative;display:grid;grid-template-columns:55px 36px 1fr;gap:12px;padding:0 0 26px}.journey-step:last-child{padding-bottom:0}.journey-step:not(:last-child):after{content:"";position:absolute;left:84px;top:41px;bottom:5px;border-left:2px dotted #d5dfe2}.segment-time{font-variant-numeric:tabular-nums;display:flex;flex-direction:column;gap:8px;padding-top:3px}.segment-time strong{font-size:18px;letter-spacing:-.5px}.segment-time>span{font-size:12px;color:var(--muted)}.segment-icon{position:relative;z-index:1;display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#e5eef8;color:#225681}.segment-icon svg{width:22px;height:22px}.walk .segment-icon{color:#3a766a;background:#e9f3eb}.metro.M2 .segment-icon{color:white;background:#e12636}.metro.M1 .segment-icon{color:#302a16;background:#fdc41f}.step-copy{display:flex;flex-direction:column;gap:6px;min-width:0}.transport-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:#6a828c}.step-copy>strong{font-size:14px;line-height:1.5;letter-spacing:-.2px}.segment-route{font-size:12px;line-height:1.6;color:#496573}.segment-detail{font-size:10px;color:#82949c;line-height:1.6}.journey-summary{background:#e1eee5;border:1px solid #cfe1d2;color:#286043;border-radius:12px;padding:14px 16px;font-size:13px;font-weight:700;line-height:1.5;margin-top:13px}.journey-summary span{display:block;font-size:11px;font-weight:400;color:#547665;margin-top:5px}.journey-description{font-size:10px;color:var(--muted);line-height:1.7;margin:13px 0}.journey-settings{margin:17px 0 12px;border:1px solid var(--line);border-radius:12px;padding:14px;background:#ffffff80;font-size:12px}.journey-settings summary{cursor:pointer;min-height:20px}.settings-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:15px}.settings-fields label{font-size:11px;line-height:1.6;display:flex;flex-direction:column;gap:7px}.settings-fields input{border:1px solid var(--line);border-radius:8px;background:white;min-height:44px;width:100%;max-width:none}.metro-source{font-size:9px;line-height:1.7;color:#85969e}.traffic-grid{margin:20px 0;display:grid;grid-template-columns:1fr;gap:10px}.traffic-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.traffic-head{display:flex;gap:10px;align-items:center}.traffic-head strong{font-size:12px;display:block}.traffic-route{font-size:10px;color:var(--muted);display:block;margin-top:4px}.traffic-status{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:650;margin-top:12px}.traffic-light{width:8px;height:8px;background:currentColor;border-radius:50%}.traffic-good .traffic-status{color:#287548}.traffic-unknown .traffic-status{color:#946318}.traffic-bad{background:#fff0f0;border-color:#e9a3a8}.traffic-bad .traffic-status{color:#b82538}.traffic-note{display:block;font-size:9px;line-height:1.6;color:var(--muted);margin-top:9px}.traffic-card a{font-size:10px;display:inline-block;line-height:32px}.traffic-reasons p{font-size:12px;line-height:1.7;color:#9b2a38}.connection-alert{background:#fff0e3;color:#844714;border:1px solid #e9c4a2;padding:16px;font-size:12px;line-height:1.6;border-radius:12px;margin:15px 0}.journey-link{font-size:12px}.note{font-size:10px;line-height:1.8;color:var(--muted);padding:16px 0;border-top:1px solid var(--line);display:flex;gap:10px}.note strong{color:#4e6874}.note details{margin-top:8px}.note summary{cursor:pointer}a{color:#356c73;text-underline-offset:3px}footer{display:flex;justify-content:space-between;gap:12px;font-size:9px;line-height:1.7;color:#80939b;padding-top:10px}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #328e86;outline-offset:3px}[hidden]{display:none!important}.road-filter{display:flex;gap:8px;align-items:flex-start;font-size:10px;line-height:1.5;color:#315b6d;margin:6px 11px}.road-filter input{width:16px;height:16px;margin:0;flex-shrink:0;accent-color:#214c60}.all-trains{background:#fff;border:1px solid #d2dfe0;border-radius:10px;margin:0 0 10px}.all-trains>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:36px;padding:8px 12px;font-size:11px;color:#2c5664;cursor:pointer}.all-trains>summary::-webkit-details-marker{display:none}.dir-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0 10px}.dir-switch button{border:1px solid #d2dfe0;background:#f6f9f8;color:#24495a;border-radius:8px;min-height:34px;font-size:10px}.dir-switch button[aria-pressed=true]{background:#1d4852;color:#fff;border-color:#1d4852}.all-trains-hint{font-size:9px;color:#647d88;margin:7px 12px}#all-trains{display:flex;flex-direction:column;max-height:300px;overflow:auto;border-top:1px solid #e3eaeb}.day-train{display:grid;grid-template-columns:52px 1fr auto;gap:8px;align-items:center;text-align:left;border:0;border-bottom:1px solid #eef2f2;background:#fff;color:#173b49;padding:8px 12px;min-height:42px;font-variant-numeric:tabular-nums}.day-train strong{font-size:15px}.day-train span{font-size:10px;color:#526e7c}.day-train small{font-size:9px;font-weight:700;color:#647d88;text-align:right}.day-train.past{opacity:.55}.day-train.cancelled strong{text-decoration:line-through;color:#b82538}.day-train.cancelled small,.next-train.cancelled small{color:#b82538}.day-train.late small{color:#ae5523}.day-train.good small{color:#287548}.day-train[aria-pressed=true]{background:#e5f0e9;box-shadow:inset 3px 0 0 #278576}.train-auto{margin:8px 10px 10px;border:1px solid #b8ccd5;background:#fff;color:#1b4857;border-radius:8px;min-height:34px;padding:6px 10px;font-size:10px}.sncf-info{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:11px;line-height:1.5}.sncf-info.bad{background:#fff0f0;border-color:#e9a3a8}.sncf-info.warn{background:#fff6eb;border-color:#ecc89f}.sncf-info h3{font-size:11px;margin:0 0 5px;display:flex;gap:6px;align-items:center}.sncf-info ul{margin:4px 0;padding-left:16px}.sncf-info li{margin:3px 0}.sncf-info details{margin:5px 0}.sncf-info summary{cursor:pointer;font-weight:650}.sncf-info p{margin:4px 0;white-space:pre-line;font-size:10px;color:#4c6570}.sncf-info a{font-size:10px}.sncf-info .muted{color:#647d88;font-size:9px}.train-alert{background:#fff0e3;color:#844714;border:1px solid #e9c4a2;border-radius:10px;padding:9px 11px;font-size:11px;line-height:1.5;margin:7px 0}.train-alert.bad{background:#fff0f0;color:#9b2a38;border-color:#e9a3a8}.train-alert button{margin-top:6px;border:1px solid currentColor;background:#fff;color:inherit;border-radius:8px;min-height:32px;padding:5px 10px;font-size:10px}
-@media(max-width:700px){header{padding:18px max(16px,env(safe-area-inset-right)) 10px}.tag{display:none}main{padding:6px max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}.hero{margin-bottom:15px}.hero h1{font-size:28px;margin:10px 0}.hero h1 br{display:none}.hero h1 span{display:block}.hero p{font-size:12px;margin:9px 0}.eyebrow{font-size:8px}.family-controls{margin-top:16px}.family-switch{gap:8px}.family-switch button{font-size:13px;min-height:68px;padding:12px 10px 12px 15px}.family-switch button span{font-size:10px}.family-live-label{font-size:9px}.datebox{flex-basis:100%;justify-content:space-between}.datebox button{min-width:44px}#date{max-width:145px}.tools{gap:8px;margin-top:12px}#daylabel{flex:1}.refresh{font-size:11px;padding:9px 12px}.journey-heading h2{font-size:22px}.journey-mode-label{font-size:9px}.trip-overview{padding:21px 18px;gap:12px;border-radius:18px}.trip-overview strong{font-size:46px;letter-spacing:-2px}.trip-overview:after{top:54px;font-size:16px;left:48%}.trip-overview span{font-size:10px;max-width:135px}.trip-overview div:nth-child(2) span{margin-left:auto}.trip-overview p{font-size:11px;padding-top:13px}.route-card{padding:19px 14px}.route-card-title{margin-bottom:22px}.journey-step{grid-template-columns:48px 32px 1fr;gap:9px;padding-bottom:25px}.segment-icon{width:32px;height:32px;border-radius:10px}.segment-icon svg{width:20px;height:20px}.journey-step:not(:last-child):after{left:72px;top:37px}.segment-time strong{font-size:17px}.segment-time>span{font-size:11px}.step-copy>strong{font-size:13px}.transport-label{font-size:9px}.segment-route{font-size:11px}.segment-detail{font-size:10px}.settings-fields{grid-template-columns:1fr}footer{flex-direction:column;gap:6px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.road-panel{background:#e9f0f4;border:1px solid #ccdde4;border-radius:16px;padding:18px;margin:12px 0 22px}.road-title{display:flex;align-items:center;gap:12px}.road-title>span{font-size:25px}.road-title h2{font-size:16px;margin:0}.road-title p{font-size:11px;color:var(--muted);margin:5px 0 12px}.road-panel button{min-height:44px;border:1px solid #b8ccd5;border-radius:9px;background:white;color:#1b4857;padding:10px 13px;font-size:12px}.road-panel .road-primary{background:#214c60;color:white;border:0;font-weight:700;width:100%}.road-privacy{font-size:10px;color:#617d8b;line-height:1.7}.road-panel summary{font-size:12px;min-height:44px;padding:13px 0;cursor:pointer}.road-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}.road-fields label{display:flex;flex-direction:column;gap:6px;font-size:11px;line-height:1.6}.road-fields input{max-width:100%;width:100%;border:1px solid #c1d3dc;background:white;min-height:44px;border-radius:8px}.road-fields button{align-self:end}#road-status{font-size:11px;line-height:1.7;color:#315b6d}.car .segment-icon{background:#e0edf4;color:#306784}@media(max-width:450px){.road-fields{grid-template-columns:1fr}.road-panel{padding:16px}}
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)">
+<title>Mes trains · Armentières ↔ Lille</title>
+<style>
+:root{
+ --bg:#f6f6f3;--surface:#fff;--sunken:#eeeeea;--ink:#16191d;--muted:#5d6670;--faint:#8a929a;--line:#e1e3e0;--line-strong:#c9cdd0;
+ --accent:#1d4e6b;--accent-soft:#e8eff3;
+ --good:#1d7340;--late:#a85b06;--bad:#b42318;--late-soft:#fdf4e7;--bad-soft:#fcefed;
+ --m1:#f2c200;--m2:#d9262f;
+ --radius:10px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+ color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#121518;--surface:#1b1f23;--sunken:#23282d;--ink:#eceef0;--muted:#a3abb3;--faint:#7c858d;--line:#2c3237;--line-strong:#3d454c;
+ --accent:#8cc0de;--accent-soft:#1f2c35;--good:#6cc48f;--late:#f0a64a;--bad:#f2766b;--late-soft:#2d2417;--bad-soft:#2f1d1c;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 var(--font);font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button,a,summary{touch-action:manipulation}
+button{cursor:pointer}
+a{color:var(--accent);text-underline-offset:2px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:460px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) max(28px,env(safe-area-inset-bottom))}
 
-/* Écran principal : horaires et parcours avant les détails. */
-.hero,.tag,.family-live-label{display:none}header{padding:12px 24px 7px}.brand{font-size:19px}.icon{width:29px;height:29px;border-radius:9px}.icon svg{width:18px;height:20px}main{padding-top:0}.family-controls{margin:6px 0 8px}.family-switch button{min-height:52px;padding-top:9px;padding-bottom:9px;font-size:13px}.family-switch button span{margin-top:3px;font-size:10px}.tools{margin:8px 0 0}.datebox button,.refresh{min-height:38px}#daylabel{display:none}.live{font-size:9px;min-height:0;padding:5px 2px;margin:0}.journey-mode-label{font-size:9px;margin:6px 0}.journey-heading h2{font-size:22px;margin:5px 0}.journey-heading>.line-badge{padding:5px 7px;font-size:11px;min-width:30px}.journey-kicker{display:none}.journey-direction{font-size:10px;margin:4px 0 7px}.trip-overview{padding:16px 18px;margin:9px 0 7px;border-radius:16px;gap:8px}.trip-overview strong{font-size:50px;margin:3px 0;line-height:1.1}.trip-overview:after{top:38px}.trip-overview p{padding-top:9px;margin-top:3px;font-size:11px}.route-glance{display:flex;align-items:center;justify-content:space-around;gap:5px;background:white;border:1px solid var(--line);border-radius:13px;padding:10px;margin:8px 0}.glance-mode{min-width:52px;text-align:center;display:flex;align-items:center;flex-direction:column;gap:3px}.glance-mode .segment-icon{width:25px;height:25px;border-radius:7px}.glance-mode svg{width:17px;height:17px}.glance-mode strong{font-size:16px;font-variant-numeric:tabular-nums}.glance-mode>span:last-child{font-size:9px;color:#617a86}.glance-walk{font-size:9px;color:#729181;display:flex;align-items:center;flex-direction:column;gap:3px}.glance-walk svg{width:16px;height:16px}.route-card{padding:0;margin:9px 0;border-radius:10px}.route-card>summary{list-style:none;min-height:38px;display:flex;justify-content:space-between;align-items:center;padding:10px 13px;cursor:pointer;font-size:11px;color:#496773}.route-card>summary::-webkit-details-marker{display:none}.route-card>.journey-timeline{padding:14px}.journey-summary{font-size:12px;padding:10px 13px;margin:8px 0}.journey-summary>span{display:none}#journey-result>.journey-description{display:none}.journey-settings{padding:11px 13px;margin:10px 0;font-size:11px}.metro-source{display:none}.traffic-grid{margin:12px 0}.traffic-card{padding:12px}.traffic-head{display:none}.traffic-status{margin-top:0;font-size:11px}.traffic-note{font-size:8px;margin-top:4px}.traffic-card a{line-height:25px;font-size:9px}.source-disclosure{font-size:10px;color:var(--muted);padding:10px 0}.source-disclosure>summary{min-height:30px;cursor:pointer}.note{border-top:0;padding:10px 0}.road-panel{padding:9px 11px;margin:8px 0;border-radius:12px}.road-actions{display:flex;gap:7px}.road-panel button{min-height:36px;padding:8px 10px;font-size:11px}.road-panel .road-primary{width:auto;flex:1}.road-options>summary{min-height:32px;padding:8px 0 3px;font-size:10px}.road-options[open]{padding-bottom:8px}.road-fields{margin-top:10px}#road-status{font-size:9px;line-height:1.5;margin:5px 0 0}.road-options:not([open])+#road-status{max-height:40px;overflow:auto}footer{padding-top:5px;font-size:8px}
-@media(max-width:700px){header{padding:10px 16px 6px}main{padding-top:0}.family-controls{margin-top:2px}.family-switch button{font-size:12px;min-height:49px;padding-top:8px;padding-bottom:8px}.family-switch button span{font-size:9px}.tools{flex-wrap:nowrap;gap:6px}.datebox{flex-basis:auto;flex:1;justify-content:flex-start;gap:3px}.datebox button{min-width:30px;min-height:36px;padding:5px}.datebox input{font-size:13px;max-width:125px;padding:5px}#today{font-size:9px;padding:5px;min-width:55px}.refresh{font-size:0;min-width:36px;padding:7px}.refresh:after{content:'↻';font-size:19px}.journey-heading h2{font-size:20px}.journey-mode-label{font-size:9px}.trip-overview{padding:15px 16px;margin-top:8px}.trip-overview strong{font-size:44px}.trip-overview span{font-size:9px;max-width:130px}.trip-overview:after{top:36px}.trip-overview p{font-size:10px}.journey-planner{margin-bottom:10px}.route-glance{padding:8px;gap:4px}.journey-summary{font-size:11px}.live{font-size:8px}.road-fields{grid-template-columns:1fr 1fr}.road-fields input{font-size:16px}.road-fields label{font-size:10px}}
-.road-panel{padding:0}.road-panel>.road-panel-summary{display:flex;align-items:center;gap:6px;list-style:none;font-size:11px;min-height:38px;padding:9px 11px}.road-panel>.road-panel-summary::-webkit-details-marker{display:none}.road-panel-summary>span:first-child{font-size:9px;color:#617d8b;flex:1;text-align:right}.road-panel[open]>.road-actions,.road-panel[open]>.road-options,.road-panel[open]>#road-status{margin:8px 11px}.road-panel:not([open]){margin:6px 0}.road-panel[open]>.road-options{padding-bottom:8px}
-body{max-width:430px;margin:0 auto}header,main{max-width:430px}header{padding:10px 16px 6px}main{padding-top:0}.family-controls{margin-top:2px}.family-switch button{font-size:12px;min-height:49px;padding-top:8px;padding-bottom:8px}.family-switch button span{font-size:9px}.tools{flex-wrap:nowrap;gap:6px}.datebox{flex-basis:auto;flex:1;justify-content:flex-start;gap:3px}.datebox button{min-width:30px;min-height:36px;padding:5px}.datebox input{font-size:13px;max-width:125px;padding:5px}#today{font-size:9px;padding:5px;min-width:55px}.refresh{font-size:0;min-width:36px;padding:7px}.refresh:after{content:'↻';font-size:19px}.journey-heading h2{font-size:20px}.journey-mode-label{font-size:9px}.trip-overview{padding:15px 16px;margin-top:8px}.trip-overview strong{font-size:44px}.trip-overview span{font-size:9px;max-width:130px}.trip-overview:after{top:36px}.trip-overview p{font-size:10px}.journey-planner{margin-bottom:10px}.route-glance{padding:8px;gap:4px}.journey-summary{font-size:11px}.live{font-size:8px}.road-fields{grid-template-columns:1fr 1fr}.road-fields input{font-size:16px}.road-fields label{font-size:10px}.live{display:none}.journey-heading+.journey-direction{display:none}.next-trains-title{font-size:10px;color:#526e7c;margin:8px 0 6px}#next-trains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}.next-train{border:1px solid #d2dfe0;background:white;color:#173b49;border-radius:10px;padding:8px 6px;min-height:79px;display:flex;flex-direction:column;align-items:center;gap:2px;font-variant-numeric:tabular-nums}.next-train strong{font-size:22px;letter-spacing:-.7px}.next-train span{font-size:10px}.next-train .next-train-day{font-size:8px;color:#647d88}.next-train small{font-size:9px;color:#647d88}.next-train[aria-pressed=true],.next-train.recommended{border-color:#278576;background:#e5f0e9;box-shadow:0 0 0 1px #278576}.next-train.late small{color:#ae5523}.next-train-empty{grid-column:1/-1;font-size:11px;line-height:1.6;color:#647d88}.trip-overview{margin-top:6px}.route-glance{margin-top:6px}.journey-summary{font-size:10px}#journey-panel{margin-top:3px}.journey-mode-label{margin-top:3px}
-</style><header><div class="brand"><span class="icon"><svg width="22" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="5" y="2" width="14" height="17" rx="4"/><path d="M5 11h14M8 22l2-3m6 3-2-3M12 3v8"/><circle cx="8.5" cy="15.5" r=".8" fill="currentColor"/><circle cx="15.5" cy="15.5" r=".8" fill="currentColor"/></svg></span> mes trains<span style="color:var(--lime)">.</span></div><span class="tag">VOTRE NAVETTE QUOTIDIENNE</span></header><main><section class="hero"><div><span class="eyebrow">VOTRE LIAISON TER · HAUTS-DE-FRANCE</span><h1>Votre trajet.<br><span style="color:var(--lime)">Au bon moment.</span></h1><p>De la gare d’Armentières à votre station de métro.<br>Un seul trajet conseillé, selon l’heure et les retards connus.</p></div><svg class="routeart" viewBox="0 0 245 140" aria-hidden="true"><path d="M25 100C95 100 75 35 160 35H220" fill="none" stroke="#334559" stroke-width="16"/><path d="M25 100C95 100 75 35 160 35H220" fill="none" stroke="#c3f36c" stroke-width="2" stroke-dasharray="3 8"/><circle cx="25" cy="100" r="10" fill="#c3f36c"/><circle cx="220" cy="35" r="10" fill="#c3f36c"/><text x="4" y="130" font-size="12" fill="#9aa9bf">Armentières</text><text x="153" y="16" font-size="12" fill="#9aa9bf">Lille-Flandres</text></svg></section><section class="family-controls" aria-label="Votre trajet"><div class="family-switch" role="group" aria-label="Voyageur"><button type="button" data-profile="richard" aria-pressed="true">Richard · M2<span>Lille-Flandres ↔ Mons Sarts</span></button><button type="button" data-profile="louis" aria-pressed="false">Louis · M1<span>Lille-Flandres ↔ Pont de Bois</span></button></div><div class="family-live-label">Aller le matin, retour après midi : votre trajet se choisit tout seul. Profil mémorisé sur cet iPhone.</div></section><div class="tools"><div class="datebox"><button id="prev" aria-label="Jour précédent">←</button><input type="date" id="date" aria-label="Date des voyages"><button id="next" aria-label="Jour suivant">→</button><button id="today">Aujourd’hui</button></div><span id="daylabel"></span><button class="refresh" id="refresh">↻ Actualiser</button></div><div class="live" role="status"><span class="dot" id="dot"></span><span id="connection">Chargement des horaires de train…</span></div><details id="road-panel" class="road-panel" hidden aria-label="Voiture du matin"><summary class="road-panel-summary">🚗 Accès gare <span id="road-summary-margins">+5 min prudence · +10 min parking</span><span aria-hidden="true">⌄</span></summary><div class="road-actions"><button type="button" id="road-locate" class="road-primary">📍 Ma position → gare</button><button type="button" id="road-reset" hidden>Déjà à la gare</button></div><details class="road-options"><summary><span id="road-margins-label">Marges : 5 min prudence + 10 min parking / quai</span> ⚙</summary><div class="road-fields"><label>Prudence routière (min)<input id="road-buffer" type="number" min="0" max="60" value="5" inputmode="numeric"></label><label>Stationnement et accès au quai (min)<input id="road-parking" type="number" min="0" max="60" value="10" inputmode="numeric"></label><label>Durée de route manuelle (min)<input id="road-manual" type="number" min="0" max="240" inputmode="numeric" placeholder="Ex. 25"></label><button type="button" id="road-manual-apply">Utiliser cette durée</button></div><p class="road-privacy">Au clic sur Ma position, votre position est transmise à OSRM pour calculer la route. Aucune position enregistrée par cette app. Sans bouchons en direct ; estimation à actualiser après 15 min. © OpenStreetMap.</p></details><label class="road-filter"><input type="checkbox" id="road-filter" checked> Ne proposer que les trains atteignables depuis ma position</label><p id="road-status" role="status">Option voiture · matin uniquement</p></details><section id="journey-panel" class="journey-planner" aria-label="Votre correspondance"><div id="journey-mode-label" class="journey-mode-label">Calcul selon l’heure de Paris</div><div class="next-trains-title" id="next-trains-label">3 prochains trains</div><div id="next-trains" role="group" aria-labelledby="next-trains-label"></div><details id="all-trains-panel" class="all-trains"><summary><span id="all-trains-label">Choisir un autre train de la journée</span><span aria-hidden="true">⌄</span></summary><div class="dir-switch" role="group" aria-label="Sens du trajet"><button type="button" data-dir="auto" aria-pressed="true">Auto</button><button type="button" data-dir="out" aria-pressed="false">Vers Lille</button><button type="button" data-dir="back" aria-pressed="false">Vers Armentières</button></div><p class="all-trains-hint">Tous les trains du jour, sans tenir compte de l’heure actuelle ni de votre position.</p><div id="all-trains" role="group" aria-label="Tous les trains de la journée"></div><button type="button" id="train-auto" class="train-auto" hidden>↺ Revenir au train conseillé</button></details><section id="sncf-info" class="sncf-info" aria-label="Informations SNCF" aria-live="polite" hidden></section><div id="journey-result" aria-live="polite" aria-atomic="true"><p>Chargement de votre trajet…</p></div><details class="journey-settings"><summary>Marche et marge de correspondance</summary><div class="settings-fields"><label>Marche à Lille-Flandres (min)<input id="walk-margin" aria-label="Marche à Lille-Flandres en minutes" type="number" min="0" max="30" value="5"></label><label>Sécurité avant le train retour (min)<input id="safety-margin" aria-label="Marge de sécurité en minutes" type="number" min="0" max="30" value="5"></label><label>Accès à votre station au retour (min)<input id="station-access" aria-label="Accès à la station de métro en minutes" type="number" min="0" max="30" value="0"></label></div><p class="journey-description">Accès à la station à 0 : le calcul suppose que vous êtes déjà au quai du métro. Modifiez ce temps selon votre point de départ.</p></details><div id="metro-source" class="metro-source"></div></section><section class="traffic-grid" aria-label="Trafic métro"><article id="traffic-M2" class="traffic-card">M2 · Chargement de l’information trafic…</article><article id="traffic-M1" class="traffic-card">M1 · Chargement de l’information trafic…</article></section><details class="source-disclosure"><summary>Données et informations</summary><aside class="note"><span class="note-icon" aria-hidden="true">ⓘ</span><div><strong>Le bon réflexe : un dernier coup d’œil avant de partir.</strong><br>Les retards et suppressions sont affichés lorsqu’ils sont transmis par la SNCF. « Horaire prévu » signifie que le temps réel n’est pas confirmé.<details><summary>À propos des données et de leur fraîcheur</summary>Le flux couvre principalement les 60 prochaines minutes. La couverture TER peut être incomplète. Actualisation toutes les 2 minutes lorsque la page est visible.<br><span id="source">Chargement des informations de source…</span></details></div></aside></details><footer><span>Version 2.0 · Heures de Paris · Trains directs</span><span>Source : <a href="https://ressources.data.sncf.com/explore/dataset/horaires-sncf/" target="_blank" rel="noopener">SNCF Open Data ↗</a> · <a href="https://www.ter.sncf.com/hauts-de-france" target="_blank" rel="noopener">Vérifier sur TER ↗</a></span></footer></main><script type="module" src="./js/app.dff1997d437f.mjs"></script></html>
+/* En-tête */
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px}
+.brand{display:flex;flex-direction:column}
+.brand strong{font-size:18px;letter-spacing:-.2px}
+.brand span{font-size:13px;color:var(--muted)}
+.icon-button{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:var(--radius)}
+.icon-button svg{width:18px;height:18px}
+.icon-button:disabled{opacity:.5}
+
+/* Contrôles */
+.segmented{display:grid;grid-template-columns:1fr 1fr;padding:3px;background:var(--sunken);border-radius:var(--radius);gap:3px}
+.segmented button{border:0;background:none;border-radius:8px;padding:8px 10px;text-align:left;min-height:44px;display:flex;align-items:center;gap:9px;font-size:14px;font-weight:600}
+.segmented .who span{display:block;font-size:12px;font-weight:400;color:var(--muted)}
+.segmented button[aria-pressed=true]{background:var(--surface);box-shadow:0 1px 2px #0000001f}
+.datebar{display:flex;align-items:center;gap:6px;margin:10px 0 0}
+.datebar button{border:1px solid var(--line);background:var(--surface);border-radius:8px;min-width:40px;height:40px;padding:0 10px;font-size:14px}
+.datebar input{flex:1;min-width:0;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 10px;font-size:15px}
+#daylabel{display:none}
+.live{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin:10px 0 0}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;background:var(--faint)}
+
+/* Blocs */
+.section{margin-top:22px}
+.section-title{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.journey-mode-label{font-size:12px;color:var(--muted);margin:0 0 8px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.disclosure>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:10px 14px;font-size:14px}
+.disclosure>summary:after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px);flex-shrink:0;transition:transform .15s}
+.disclosure[open]>summary:after{transform:rotate(-135deg)}
+.disclosure .meta{font-size:12px;color:var(--muted);margin-left:auto;text-align:right}
+
+/* Prochains trains */
+#next-trains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.next-train{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 11px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);text-align:left;min-height:84px}
+.next-train .next-train-day{font-size:11px;color:var(--faint);text-transform:uppercase;letter-spacing:.04em}
+.next-train strong{font-size:24px;font-weight:650;letter-spacing:-.5px;line-height:1.15}
+.next-train span{font-size:12px;color:var(--muted)}
+.next-train small{font-size:12px;font-weight:600;color:var(--muted);margin-top:3px}
+.next-train.late small{color:var(--late)}
+.next-train[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.next-train-empty{grid-column:1/-1;margin:0;padding:14px;font-size:13px;color:var(--muted)}
+
+/* Tous les trains */
+.all-trains{margin-top:8px}
+.dir-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;padding:3px;margin:0 12px;background:var(--sunken);border-radius:8px}
+.dir-switch button{border:0;background:none;border-radius:6px;min-height:34px;font-size:13px;color:var(--muted)}
+.dir-switch button[aria-pressed=true]{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:0 1px 2px #0000001f}
+.all-trains-hint{font-size:12px;color:var(--muted);margin:8px 14px}
+#all-trains{max-height:320px;overflow:auto;border-top:1px solid var(--line)}
+.day-train{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:10px;width:100%;padding:10px 14px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:46px}
+.day-train:last-child{border-bottom:0}
+.day-train strong{font-size:16px;font-weight:600}
+.day-train span{font-size:12px;color:var(--muted)}
+.day-train small{font-size:12px;font-weight:600;color:var(--muted)}
+.day-train.past{color:var(--faint)}.day-train.past strong{font-weight:400}
+.day-train.late small{color:var(--late)}.day-train.good small{color:var(--good)}
+.day-train.cancelled strong{text-decoration:line-through;color:var(--bad)}.day-train.cancelled small{color:var(--bad)}
+.day-train[aria-pressed=true]{background:var(--accent-soft);box-shadow:inset 3px 0 0 var(--accent)}
+.train-auto{display:block;margin:10px 14px 12px;border:1px solid var(--line-strong);background:none;border-radius:8px;min-height:36px;padding:0 12px;font-size:13px}
+
+/* Infos SNCF */
+.sncf-info{margin-top:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--good);border-radius:var(--radius);font-size:13px}
+.sncf-info.warn{border-left-color:var(--late)}
+.sncf-info.bad{border-left-color:var(--bad)}
+.sncf-info h3{font-size:13px;margin:0 0 6px}
+.sncf-info ul{list-style:none;margin:0;padding:0}
+.sncf-info li{padding:5px 0;border-top:1px solid var(--line)}
+.sncf-info li:first-child{border-top:0}
+.sncf-info p{margin:4px 0;white-space:pre-line;color:var(--muted)}
+.sncf-info details{margin:6px 0}
+.sncf-info summary{font-weight:600}
+.sncf-info a,.sncf-info .muted{font-size:12px}
+.sncf-info .muted{color:var(--muted)}
+
+/* Parcours */
+#journey-result{margin-top:22px}
+.journey-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.journey-heading h2{font-size:19px;letter-spacing:-.2px;margin:0}
+.journey-kicker{display:block;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:2px}
+.line-badge{display:inline-grid;place-items:center;min-width:32px;height:26px;padding:0 6px;border-radius:6px;font-size:13px;font-weight:700;flex-shrink:0}
+.line-badge.M2{background:var(--m2);color:#fff}.line-badge.M1{background:var(--m1);color:#1f1a00}
+.journey-direction{font-size:13px;color:var(--muted);margin:6px 0}
+.journey-heading+.journey-direction{display:none}
+.trip-overview{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:0 12px;margin:10px 0;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.trip-overview:before{content:"→";grid-column:2;grid-row:1;align-self:end;padding-bottom:10px;color:var(--faint);font-size:20px}
+.trip-overview div:first-child{grid-column:1;grid-row:1}
+.trip-overview div:nth-child(2){grid-column:3;grid-row:1;text-align:right}
+.trip-overview span{display:block;font-size:12px;color:var(--muted)}
+.trip-overview strong{display:block;font-size:40px;font-weight:650;letter-spacing:-1px;line-height:1.1;margin-top:2px}
+.trip-overview p{grid-column:1/-1;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.route-glance{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}
+.glance-mode{display:flex;align-items:center;gap:6px}
+.glance-mode strong{font-size:14px}
+.glance-mode>span:last-child{color:var(--muted)}
+.glance-mode .segment-icon{width:24px;height:24px;border-radius:6px}
+.glance-mode .segment-icon svg{width:15px;height:15px}
+.glance-walk{display:flex;align-items:center;color:var(--faint)}
+.glance-walk svg{width:15px;height:15px}
+.glance-walk span{margin-left:2px}
+.journey-summary{margin:10px 0;padding:11px 14px;border-radius:var(--radius);background:var(--accent-soft);color:var(--accent);font-size:14px;font-weight:600}
+.journey-summary span{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:2px}
+.route-card{margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.route-card>summary{display:flex;justify-content:space-between;align-items:center;min-height:44px;padding:10px 14px;font-size:14px;color:var(--ink)}
+.route-card>summary>span:last-child{display:none}
+.route-card>summary:after{content:"";width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg) translateY(-2px)}
+.route-card[open]>summary:after{transform:rotate(-135deg)}
+.journey-timeline{list-style:none;margin:0;padding:6px 14px 14px;border-top:1px solid var(--line)}
+.journey-step{position:relative;display:grid;grid-template-columns:46px 28px 1fr;gap:10px;padding:10px 0}
+.journey-step:not(:last-child):after{content:"";position:absolute;left:69px;top:42px;bottom:-6px;border-left:1px solid var(--line-strong)}
+.segment-time{display:flex;flex-direction:column;font-size:12px;color:var(--muted)}
+.segment-time strong{font-size:15px;color:var(--ink)}
+.segment-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--sunken);color:var(--muted)}
+.segment-icon svg{width:17px;height:17px}
+.train .segment-icon{background:var(--accent-soft);color:var(--accent)}
+.metro.M2 .segment-icon{background:var(--m2);color:#fff}.metro.M1 .segment-icon{background:var(--m1);color:#1f1a00}
+.step-copy{display:flex;flex-direction:column;gap:1px;min-width:0}
+.transport-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.step-copy>strong{font-size:14px}
+.segment-route{font-size:13px;color:var(--muted)}
+.segment-detail{font-size:12px;color:var(--faint)}
+.connection-alert,.train-alert{margin:10px 0;padding:10px 12px;border-radius:var(--radius);font-size:13px;background:var(--late-soft);color:var(--ink);border:1px solid transparent;border-left:3px solid var(--late)}
+.train-alert.bad{background:var(--bad-soft);border-left-color:var(--bad)}
+.train-alert button{display:block;margin-top:8px;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;min-height:36px;padding:0 12px;font-size:13px}
+.journey-link{font-size:13px}
+.journey-description{font-size:12px;color:var(--muted);margin:10px 0}
+#journey-result>.journey-description{display:none}
+
+/* Voiture */
+.road-panel{margin-top:12px}
+.road-panel>summary .road-label{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.road-panel>summary svg{width:18px;height:18px;color:var(--muted)}
+.road-body{padding:0 14px 14px}
+.road-actions{display:flex;gap:8px}
+.road-actions button{flex:1;min-height:42px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface);font-size:14px}
+.road-actions .road-primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.road-filter{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;font-size:13px}
+.road-filter input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--accent);flex-shrink:0}
+#road-status{font-size:13px;color:var(--muted);margin:10px 0 0}
+.road-options{margin-top:10px;border-top:1px solid var(--line)}
+.road-options>summary{padding:10px 0 4px;font-size:13px;color:var(--muted)}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.fields label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+.fields input{height:40px;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:0 10px;font-size:16px;width:100%}
+.fields button{align-self:end;height:40px;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;font-size:13px}
+.road-privacy{font-size:12px;color:var(--faint);margin:10px 0 0}
+
+/* Réglages, trafic, sources */
+.journey-settings{margin-top:12px}
+.journey-settings .fields{padding:0 14px}
+.journey-settings .journey-description{padding:0 14px 4px}
+.metro-source{font-size:12px;color:var(--faint);margin-top:10px}
+.traffic-grid{margin-top:12px}
+.traffic-card{padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);font-size:13px}
+.traffic-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.traffic-head strong{display:block;font-size:13px}
+.traffic-route{font-size:12px;color:var(--muted)}
+.traffic-status{display:flex;align-items:center;gap:8px;font-weight:600}
+.traffic-light{width:7px;height:7px;border-radius:50%;background:currentColor}
+.traffic-good .traffic-status{color:var(--good)}.traffic-unknown .traffic-status{color:var(--late)}.traffic-bad .traffic-status{color:var(--bad)}
+.traffic-bad{border-left:3px solid var(--bad)}
+.traffic-reasons p{margin:6px 0;color:var(--ink)}
+.traffic-note{display:block;font-size:12px;color:var(--faint);margin-top:4px}
+.traffic-card a{font-size:12px}
+.sources{margin-top:22px;font-size:13px;color:var(--muted)}
+.sources>summary{padding:8px 0}
+.sources p{margin:6px 0 10px}
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--faint)}
+</style>
+<div class="wrap">
+<header>
+ <div class="brand"><strong>Mes trains</strong><span>Armentières ↔ Lille-Flandres</span></div>
+ <button class="icon-button" id="refresh" aria-label="Actualiser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+</header>
+<main>
+<section aria-label="Voyageur">
+ <div class="segmented" role="group" aria-label="Voyageur">
+  <button type="button" data-profile="richard" aria-pressed="true"><span class="line-badge M2">M2</span><span class="who">Richard · M2<span>Mons Sarts</span></span></button>
+  <button type="button" data-profile="louis" aria-pressed="false"><span class="line-badge M1">M1</span><span class="who">Louis · M1<span>Pont de Bois</span></span></button>
+ </div>
+ <div class="datebar">
+  <button id="prev" aria-label="Jour précédent">‹</button>
+  <input type="date" id="date" aria-label="Date des voyages">
+  <button id="next" aria-label="Jour suivant">›</button>
+  <button id="today">Aujourd’hui</button>
+  <span id="daylabel"></span>
+ </div>
+ <div class="live" role="status"><span class="dot" id="dot"></span><span id="connection">Chargement des horaires de train…</span></div>
+</section>
+
+<details id="road-panel" class="panel disclosure road-panel" hidden>
+ <summary><span class="road-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 11 1.6-4.2A2 2 0 0 1 8.5 5.5h7a2 2 0 0 1 1.9 1.3L19 11M4 11h16v6H4zM6.5 17v2M17.5 17v2"/><circle cx="7.5" cy="14" r=".8" fill="currentColor"/><circle cx="16.5" cy="14" r=".8" fill="currentColor"/></svg>Accès en voiture</span><span class="meta" id="road-summary-margins">marges 15 min</span></summary>
+ <div class="road-body">
+  <div class="road-actions">
+   <button type="button" id="road-locate" class="road-primary">Utiliser ma position</button>
+   <button type="button" id="road-reset" hidden>Déjà à la gare</button>
+  </div>
+  <label class="road-filter"><input type="checkbox" id="road-filter" checked> Ne proposer que les trains atteignables depuis ma position</label>
+  <p id="road-status" role="status">Option voiture · matin uniquement</p>
+  <details class="road-options">
+   <summary id="road-margins-label">Marges : 5 min prudence + 10 min parking / quai</summary>
+   <div class="fields">
+    <label>Prudence routière (min)<input id="road-buffer" type="number" min="0" max="60" value="5" inputmode="numeric"></label>
+    <label>Parking et accès quai (min)<input id="road-parking" type="number" min="0" max="60" value="10" inputmode="numeric"></label>
+    <label>Durée de route (min)<input id="road-manual" type="number" min="0" max="240" inputmode="numeric" placeholder="Ex. 25"></label>
+    <button type="button" id="road-manual-apply">Utiliser cette durée</button>
+   </div>
+   <p class="road-privacy">Votre position est envoyée à OSRM uniquement pour calculer la route, et n’est pas conservée. Estimation sans trafic en direct, valable 15 min. © OpenStreetMap.</p>
+  </details>
+ </div>
+</details>
+
+<section id="journey-panel" class="section" aria-label="Votre correspondance">
+ <div class="section-title"><span id="next-trains-label">Prochains trains</span></div>
+ <div id="journey-mode-label" class="journey-mode-label">Calcul selon l’heure de Paris</div>
+ <div id="next-trains" role="group" aria-labelledby="next-trains-label"></div>
+ <details id="all-trains-panel" class="panel disclosure all-trains">
+  <summary><span id="all-trains-label">Choisir un autre train de la journée</span></summary>
+  <div class="dir-switch" role="group" aria-label="Sens du trajet">
+   <button type="button" data-dir="auto" aria-pressed="true">Auto</button>
+   <button type="button" data-dir="out" aria-pressed="false">→ Lille</button>
+   <button type="button" data-dir="back" aria-pressed="false">→ Armentières</button>
+  </div>
+  <p class="all-trains-hint">Tous les trains du jour, sans tenir compte de l’heure actuelle ni de votre position.</p>
+  <div id="all-trains" role="group" aria-label="Tous les trains de la journée"></div>
+  <button type="button" id="train-auto" class="train-auto" hidden>Revenir au train conseillé</button>
+ </details>
+ <section id="sncf-info" class="sncf-info" aria-label="Informations SNCF" aria-live="polite" hidden></section>
+ <div id="journey-result" aria-live="polite" aria-atomic="true"><p>Chargement de votre trajet…</p></div>
+ <details class="panel disclosure journey-settings">
+  <summary>Marges de correspondance</summary>
+  <div class="fields">
+   <label>Marche à Lille-Flandres (min)<input id="walk-margin" type="number" min="0" max="30" value="5" inputmode="numeric"></label>
+   <label>Sécurité avant le train retour (min)<input id="safety-margin" type="number" min="0" max="30" value="5" inputmode="numeric"></label>
+   <label>Accès à votre station au retour (min)<input id="station-access" type="number" min="0" max="30" value="0" inputmode="numeric"></label>
+  </div>
+  <p class="journey-description">À 0, le calcul suppose que vous êtes déjà sur le quai du métro.</p>
+ </details>
+ <div id="metro-source" class="metro-source"></div>
+</section>
+
+<section class="section traffic-grid" aria-label="Trafic métro">
+ <div class="section-title">Trafic métro</div>
+ <article id="traffic-M2" class="traffic-card">Chargement de l’information trafic…</article>
+ <article id="traffic-M1" class="traffic-card">Chargement de l’information trafic…</article>
+</section>
+
+<details class="disclosure sources">
+ <summary>Données et fiabilité</summary>
+ <p>Retards et suppressions affichés lorsqu’ils sont transmis par la SNCF ; « Prévu » signifie que le temps réel n’est pas confirmé. Le flux couvre surtout les 60 prochaines minutes et peut être incomplet pour les TER. Actualisation toutes les 2 minutes quand la page est visible. Un dernier coup d’œil avant de partir reste conseillé.</p>
+ <p id="source">Chargement des informations de source…</p>
+</details>
+<footer>
+ <span>Heure de Paris · trains directs</span>
+ <span><a href="https://ressources.data.sncf.com/explore/dataset/horaires-sncf/" target="_blank" rel="noopener">SNCF Open Data</a> · <a href="https://www.ter.sncf.com/hauts-de-france" target="_blank" rel="noopener">TER Hauts-de-France</a></span>
+</footer>
+</main>
+</div>
+<script type="module" src="./js/app.6824165fa113.mjs"></script>
+</html>

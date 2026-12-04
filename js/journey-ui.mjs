@@ -87,7 +87,7 @@ function renderSncfInfo(trains,day,now,direction){
  if(!issues.length&&!messages.length&&!live){target.hidden=true;target.innerHTML='';return}
  const bad=issues.some(t=>t.cancelled)||messages.some(m=>/^(verySevere|severe)$/.test(m.severity||''));
  target.hidden=false;target.className='sncf-info'+(bad?' bad':issues.length||messages.length?' warn':'');
- let html='<h3>'+(bad?'⚠️':issues.length||messages.length?'ℹ️':'✅')+' Infos SNCF · '+(direction==='morning'?'vers Lille':'vers Armentières')+'</h3>';
+ let html='<h3>Infos SNCF · '+(direction==='morning'?'vers Lille':'vers Armentières')+'</h3>';
  if(issues.length)html+='<ul>'+issues.map(t=>{const st=trainStatus(t);return '<li><strong>'+hhmm(trainSeconds({...t,expectedDeparture:undefined},'departure',day))+'</strong> TER '+escape(t.number)+' : '+escape(st.detail)+(t.realtime&&!t.cancelled&&t.delay?' (départ '+hhmm(trainSeconds(t,'departure',day))+')':'')+'</li>'}).join('')+'</ul>';
  else if(live)html+='<p>Aucun retard ni suppression transmis pour les prochains trains.</p>';
  for(const m of messages.slice(0,5))html+='<details><summary>'+escape(m.summary||m.reason||'Message SNCF')+(m.trains.length?' · TER '+m.trains.map(escape).join(', '):'')+'</summary>'+(m.description?'<p>'+escape(m.description)+'</p>':'')+(m.periods[0]?.start?'<p class="muted">Du '+escape(localDate(m.periods[0].start))+(m.periods[0].end?' au '+escape(localDate(m.periods[0].end)):'')+'</p>':'')+'</details>';

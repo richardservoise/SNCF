@@ -29,7 +29,7 @@ export function currentRoad(day,now=new Date()){
  const filterBox=document.getElementById('road-filter');if(filterBox)filterBox.checked=filter;
  $('road-locate').disabled=busy;$('road-manual-apply').disabled=busy;
  $('road-reset').hidden=!enabled;
- $('road-summary-margins').textContent='+'+buffer+' min prudence · +'+parking+' min parking';
+ $('road-summary-margins').textContent='marges '+(buffer+parking)+' min';
  $('road-margins-label').textContent='Marges : '+buffer+' min prudence + '+parking+' min parking / quai';
  $('road-status').textContent=busy?message:active&&!access?(message||'Estimation expirée : recalculez la route.') :active?Math.ceil(route.durationSeconds/60)+' min de route · +'+(parking+buffer)+' min de marges · sans bouchons en direct'+(filter?'':' · indicatif, tous les trains restent proposés'):message||'Option voiture · matin uniquement';
 
